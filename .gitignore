@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Local Python virtual environments
+.venv/
+venv/
