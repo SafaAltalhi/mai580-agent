@@ -6,7 +6,7 @@ from pathlib import Path
 from langchain_core.callbacks import get_usage_metadata_callback
 from langchain_core.messages import HumanMessage
 
-from app.graph import build_stage1_graph, build_graph
+from app.graph import build_stage1_graph, build_stage2_graph
 
 
 # Load the questions we prepared
@@ -39,7 +39,10 @@ def evaluate_graph(name, graph):
 
     print(f"\n=== {name} ===")
     print(f"Latency: {latency:.2f} seconds")
-    print(f"Total tokens: {total_tokens if total_tokens is not None else 'Unavailable'}")
+    print(
+        f"Total tokens: "
+        f"{total_tokens if total_tokens is not None else 'Unavailable'}"
+    )
     print(f"\nAnswer:\n{answer}")
 
     return {
@@ -53,18 +56,25 @@ def evaluate_graph(name, graph):
 
 print(f"Research question: {question}")
 
+# Stage 1: Single LLM baseline
 baseline = evaluate_graph(
     "Stage 1 - Single LLM",
     build_stage1_graph()
 )
 
+# Stage 2: Sequential workflow
 workflow = evaluate_graph(
     "Stage 2 - Sequential Workflow",
-    build_graph()
+    build_stage2_graph()
 )
 
+# Save comparison results
 Path("eval/stage02_probe.json").write_text(
-    json.dumps([baseline, workflow], indent=2, ensure_ascii=False),
+    json.dumps(
+        [baseline, workflow],
+        indent=2,
+        ensure_ascii=False
+    ),
     encoding="utf-8"
 )
 

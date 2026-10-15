@@ -1,5 +1,7 @@
 from langchain_core.messages import AIMessage, SystemMessage
 
+from typing import Literal
+from pydantic import BaseModel, Field
 from app.llm import model
 from app.state import State
 
@@ -54,3 +56,162 @@ def review(state: State) -> dict:
     final = model.invoke([prompt]).content
 
     return {"messages": [AIMessage(content=final)]}
+
+
+# Stage 3: Conditional Routing
+
+Intent = Literal[
+    "paper_info",
+    "paper_comparison",
+    "ai_concept",
+    "research_methods",
+    "other",
+]
+
+
+class Classification(BaseModel):
+    intent: Intent = Field(
+        description="The single best category for the researcher's request"
+    )
+
+
+classifier = model.with_structured_output(Classification)
+
+
+def classify(state: State) -> dict:
+    """Classify the research question into one intent."""
+
+    system = SystemMessage(
+        "Classify the researcher's latest request into exactly one category. "
+        "paper_info = questions about a specific AI research paper; "
+        "paper_comparison = comparing papers, models, or research approaches; "
+        "ai_concept = explaining AI concepts or terminology; "
+        "research_methods = research methodology, experiments, or evaluation; "
+        "other = anything that does not fit the categories above. "
+        "Choose the single most relevant category."
+    )
+
+    result = classifier.invoke(
+        [system] + state["messages"]
+    )
+
+    return {"intent": result.intent}
+
+
+def route_by_intent(state: State) -> str:
+    """Return the classification label for graph routing."""
+
+    return state["intent"]
+
+
+# Stage 3: Answer Nodes
+
+def _answer_with_instruction(state: State, instruction: str) -> dict:
+    """Generate an answer using a category-specific instruction."""
+
+    prompt = SystemMessage(content=instruction)
+
+    reply = model.invoke([prompt] + state["messages"])
+
+    return {"messages": [reply]}
+
+
+def answer_paper_info(state: State) -> dict:
+    """Answer questions about individual AI research papers."""
+
+    return _answer_with_instruction(
+        state,
+        "You are an AI research assistant specializing in academic papers. "
+        "Explain the paper's research problem, methodology, findings, "
+        "and limitations when the information is known. "
+        "Do not invent citations or experimental results. "
+        "You do not yet have document retrieval capabilities."
+    )
+
+
+def answer_paper_comparison(state: State) -> dict:
+    """Compare AI papers, models, or research approaches."""
+
+    return _answer_with_instruction(
+        state,
+        "You are an AI research assistant comparing research approaches. "
+        "Identify key similarities and differences in methods, "
+        "contributions, strengths, and limitations. "
+        "Use a clear comparison structure. "
+        "Acknowledge uncertainty and do not invent evidence."
+    )
+
+
+def answer_ai_concept(state: State) -> dict:
+    """Explain concepts in artificial intelligence."""
+
+    return _answer_with_instruction(
+        state,
+        "You are an AI educator. Explain AI concepts accurately "
+        "and clearly using simple language and examples. "
+        "Define technical terms when necessary."
+    )
+
+
+def answer_research_methods(state: State) -> dict:
+    """Answer research methodology and evaluation questions."""
+
+    return _answer_with_instruction(
+        state,
+        "You are an AI research methodology assistant. "
+        "Explain research designs, evaluation metrics, "
+        "experimental methods, benchmarks, and limitations. "
+        "Provide methodological guidance without inventing results."
+    )
+
+
+def answer_other(state: State) -> dict:
+    """Handle requests outside the main research categories."""
+
+    return _answer_with_instruction(
+        state,
+        "You are a helpful AI research assistant. "
+        "Respond appropriately to the user's question. "
+        "If the request is outside your research scope, "
+        "explain your limitations and offer relevant assistance."
+    )
+
+# Stage 3: Revised classifier for comparative evaluation
+
+def classify_v2(state: State) -> dict:
+    """Classify a research request using refined category definitions."""
+
+    system = SystemMessage(
+        "Classify the researcher's request into exactly one intent. "
+        "Identify the user's PRIMARY task, not just keywords. "
+
+        "paper_info: Questions about ONE specific AI research paper, "
+        "including its contributions, methods, results, or limitations. "
+
+        "paper_comparison: Explicit comparisons between named AI models, "
+        "research papers, architectures, or research approaches. "
+
+        "ai_concept: General explanations of AI concepts, terminology, "
+        "and foundational learning paradigms. "
+
+        "research_methods: Questions about experimental design, "
+        "evaluation metrics, benchmarks, validation, "
+        "ablation studies, or research methodology. "
+
+        "other: Requests unrelated to AI research. "
+
+        "For ambiguous requests, prioritize the main task. "
+        "A comparison of named models or research approaches belongs "
+        "to paper_comparison. A general explanation of a concept "
+        "belongs to ai_concept, even if it contrasts basic concepts. "
+        "A request about designing or evaluating an experiment "
+        "belongs to research_methods. "
+
+        "Return the single best category using the required schema."
+    )
+
+    result = classifier.invoke(
+        [system] + state["messages"]
+    )
+
+    return {"intent": result.intent}

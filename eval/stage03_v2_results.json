@@ -1,0 +1,142 @@
+[
+  {
+    "id": "R01",
+    "question": "Explain the main contribution of the Attention Is All You Need paper.",
+    "expected": "paper_info",
+    "predicted": "paper_info",
+    "correct": true
+  },
+  {
+    "id": "R02",
+    "question": "What methodology did the authors use in the Reflexion paper?",
+    "expected": "paper_info",
+    "predicted": "paper_info",
+    "correct": true
+  },
+  {
+    "id": "R03",
+    "question": "Summarize the findings of the original LoRA research paper.",
+    "expected": "paper_info",
+    "predicted": "paper_info",
+    "correct": true
+  },
+  {
+    "id": "R04",
+    "question": "What are the main limitations reported in the ReAct paper?",
+    "expected": "paper_info",
+    "predicted": "paper_info",
+    "correct": true
+  },
+  {
+    "id": "R05",
+    "question": "Compare the BERT and GPT architectures.",
+    "expected": "paper_comparison",
+    "predicted": "paper_comparison",
+    "correct": true
+  },
+  {
+    "id": "R06",
+    "question": "How do ReAct and Reflexion differ in their approaches to AI agents?",
+    "expected": "paper_comparison",
+    "predicted": "paper_comparison",
+    "correct": true
+  },
+  {
+    "id": "R07",
+    "question": "Compare LoRA with full model fine-tuning.",
+    "expected": "paper_comparison",
+    "predicted": "paper_comparison",
+    "correct": true
+  },
+  {
+    "id": "R08",
+    "question": "What are the differences between RAG and fine-tuning for factual question answering?",
+    "expected": "paper_comparison",
+    "predicted": "paper_comparison",
+    "correct": true
+  },
+  {
+    "id": "R09",
+    "question": "What is self-attention in deep learning?",
+    "expected": "ai_concept",
+    "predicted": "ai_concept",
+    "correct": true
+  },
+  {
+    "id": "R10",
+    "question": "Explain the concept of embeddings in simple terms.",
+    "expected": "ai_concept",
+    "predicted": "ai_concept",
+    "correct": true
+  },
+  {
+    "id": "R11",
+    "question": "What is the difference between supervised and unsupervised learning?",
+    "expected": "ai_concept",
+    "predicted": "ai_concept",
+    "correct": true
+  },
+  {
+    "id": "R12",
+    "question": "What does hallucination mean in large language models?",
+    "expected": "ai_concept",
+    "predicted": "ai_concept",
+    "correct": true
+  },
+  {
+    "id": "R13",
+    "question": "How should I design an experiment to evaluate a RAG system?",
+    "expected": "research_methods",
+    "predicted": "research_methods",
+    "correct": true
+  },
+  {
+    "id": "R14",
+    "question": "What metrics should be used to evaluate an AI research assistant?",
+    "expected": "research_methods",
+    "predicted": "research_methods",
+    "correct": true
+  },
+  {
+    "id": "R15",
+    "question": "How can I test whether an AI model generalizes beyond one benchmark?",
+    "expected": "research_methods",
+    "predicted": "research_methods",
+    "correct": true
+  },
+  {
+    "id": "R16",
+    "question": "How should I conduct an ablation study for an AI model?",
+    "expected": "research_methods",
+    "predicted": "research_methods",
+    "correct": true
+  },
+  {
+    "id": "R17",
+    "question": "What is the weather in London today?",
+    "expected": "other",
+    "predicted": "other",
+    "correct": true
+  },
+  {
+    "id": "R18",
+    "question": "Write a birthday message for my friend.",
+    "expected": "other",
+    "predicted": "other",
+    "correct": true
+  },
+  {
+    "id": "R19",
+    "question": "Suggest a recipe for chocolate cake.",
+    "expected": "other",
+    "predicted": "other",
+    "correct": true
+  },
+  {
+    "id": "R20",
+    "question": "Who won the FIFA World Cup in 2022?",
+    "expected": "other",
+    "predicted": "other",
+    "correct": true
+  }
+]

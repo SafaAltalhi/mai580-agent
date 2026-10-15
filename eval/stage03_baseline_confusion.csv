@@ -1,0 +1,6 @@
+Expected / Predicted,paper_info,paper_comparison,ai_concept,research_methods,other
+paper_info,4,0,0,0,0
+paper_comparison,0,4,0,0,0
+ai_concept,0,0,4,0,0
+research_methods,0,0,0,4,0
+other,0,0,0,0,4

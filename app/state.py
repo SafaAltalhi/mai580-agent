@@ -11,4 +11,4 @@ class State(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
     analysis: str
     draft: str
-    
+    intent: str

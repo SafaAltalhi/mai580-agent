@@ -22,7 +22,6 @@ None of the five responses was clearly incorrect in our preliminary manual asses
 
 The single-node LangGraph application was implemented and successfully executed. The instructor's automated test passed, and the five-question experiment produced four acceptable research answers and one appropriate abstention. A separate-run memory experiment demonstrated that the baseline could not recall information supplied in a previous run. These observations establish an initial baseline for comparison with later stages.
 
-
 ---
 
 ## Stage 2 — A Sequential Workflow
@@ -68,3 +67,54 @@ A simple question such as "What does AI stand for?" does not require separate an
 ### Stage 2 Conclusion
 
 The sequential workflow was implemented and the Stage 1 and Stage 2 automated tests passed. The experiment demonstrated that additional processing steps increase computational cost without guaranteeing better answers. These findings provide a baseline for evaluating whether conditional routing can improve efficiency in Stage 3.
+
+---
+
+## Stage 3 — Conditional Routing
+
+### Implementation
+
+Extended the AI Research Assistant with structured-output intent classification and conditional routing.
+
+The classifier uses a Pydantic schema with five predefined categories:
+
+- `paper_info`
+- `paper_comparison`
+- `ai_concept`
+- `research_methods`
+- `other`
+
+The `classify` node stores the predicted category in the `intent` state field. LangGraph's `add_conditional_edges()` routes the request to the corresponding answer node.
+
+The Stage 1 and Stage 2 architectures were preserved separately for testing and comparison.
+
+### Experiment Results
+
+Evaluated the original and revised classifiers on the same 20 manually labeled AI research requests.
+
+| Metric                  | Baseline | Revised V2 |
+| ----------------------- | -------: | ---------: |
+| Total requests          |       20 |         20 |
+| Correct classifications |       20 |         20 |
+| Misclassifications      |        0 |          0 |
+| Routing accuracy        |     100% |       100% |
+
+Both configurations achieved 100% routing accuracy. Refining the category descriptions did not improve measured accuracy on this dataset.
+
+The experiment was limited to 20 relatively clear requests, so the results do not establish performance on ambiguous or multi-intent queries.
+
+Detailed results and confusion matrices are preserved in the `eval/` folder.
+
+### Reflection 1: Why is a structured-output classifier safer than asking the model to write the label?
+
+Structured output constrains the classifier to a predefined schema and a fixed set of valid intent labels. This reduces the risk of receiving unexpected free-form text that could disrupt the routing logic. The validated category can be mapped directly to the appropriate LangGraph node. However, structured output does not guarantee that the selected category is semantically correct.
+
+### Reflection 2: Which requests belong to two intents? What should the router do with them?
+
+Some requests overlap multiple categories, such as comparing the evaluation methodologies used in the BERT and GPT papers. This question involves both `paper_comparison` and `research_methods`. The current classifier should identify the primary purpose of the request and select the most appropriate category. For requests containing multiple distinct tasks, a future system could separate them or request clarification.
+
+### Stage 3 Conclusion
+
+Conditional routing was successfully implemented using structured-output classification and five specialized answer nodes. All five automated test cases across Stages 1–3 passed. Both classifier versions achieved perfect accuracy on the selected 20-question dataset, although no improvement was observed after refining the category descriptions.
+
+The next stages will introduce tools and agent loops to address limitations that routing alone cannot resolve.

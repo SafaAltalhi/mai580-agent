@@ -6,44 +6,62 @@ from pathlib import Path
 from langchain_core.callbacks import get_usage_metadata_callback
 from langchain_core.messages import HumanMessage
 
-from app.graph import build_stage1_graph, build_graph
+from app.graph import build_stage1_graph, build_stage2_graph
 
 
 DATA_DIR = Path("eval")
 
+# Load the 10 research questions
 questions = json.loads(
-    (DATA_DIR / "stage02_questions.json").read_text(encoding="utf-8")
+    (DATA_DIR / "stage02_questions.json").read_text(
+        encoding="utf-8"
+    )
 )
 
-# Reuse the successful first-question experiment.
+# Load the original comparison for Question 1
 probe = json.loads(
-    (DATA_DIR / "stage02_probe.json").read_text(encoding="utf-8")
+    (DATA_DIR / "stage02_probe.json").read_text(
+        encoding="utf-8"
+    )
 )
 
 output_file = DATA_DIR / "stage02_results.json"
 
+# Preserve previous experiment results
 if output_file.exists():
-    results = json.loads(output_file.read_text(encoding="utf-8"))
+    results = json.loads(
+        output_file.read_text(encoding="utf-8")
+    )
 else:
     results = [
         {"question_id": "Q01", **record}
         for record in probe
     ]
 
+
+# Use the correct architectures for Stage 2 comparison
 architectures = {
     "Stage 1 - Single LLM": build_stage1_graph(),
-    "Stage 2 - Sequential Workflow": build_graph(),
+    "Stage 2 - Sequential Workflow": build_stage2_graph(),
 }
 
 
 def save_results():
+    """Save experiment results to JSON."""
+
     output_file.write_text(
-        json.dumps(results, indent=2, ensure_ascii=False),
+        json.dumps(
+            results,
+            indent=2,
+            ensure_ascii=False
+        ),
         encoding="utf-8",
     )
 
 
+# Evaluate the remaining research questions
 for item in questions[1:]:
+
     question_id = item["id"]
     question = item["question"]
 
@@ -52,7 +70,7 @@ for item in questions[1:]:
 
     for name, graph in architectures.items():
 
-        # Avoid rerunning completed experiments.
+        # Skip previously completed evaluations
         if any(
             r["question_id"] == question_id
             and r["architecture"] == name
@@ -63,21 +81,30 @@ for item in questions[1:]:
         print(f"Running {name}...")
 
         with get_usage_metadata_callback() as callback:
+
             start = time.perf_counter()
 
             result = graph.invoke({
-                "messages": [HumanMessage(content=question)]
+                "messages": [
+                    HumanMessage(content=question)
+                ]
             })
 
             latency = time.perf_counter() - start
 
+        # Collect token usage from all model calls
         usage = callback.usage_metadata
 
         total_tokens = (
-            sum(m.get("total_tokens", 0) for m in usage.values())
-            if usage else None
+            sum(
+                m.get("total_tokens", 0)
+                for m in usage.values()
+            )
+            if usage
+            else None
         )
 
+        # Save the measured result
         results.append({
             "question_id": question_id,
             "question": question,
@@ -91,6 +118,7 @@ for item in questions[1:]:
 
         print(f"Latency: {latency:.2f}s")
         print(f"Tokens: {total_tokens}")
+
 
 print("\nExperiment finished!")
 print(f"Total recorded responses: {len(results)}")

@@ -1,0 +1,21 @@
+
+{"id":"R01","text":"Explain the main contribution of the Attention Is All You Need paper.","intent":"paper_info"}
+{"id":"R02","text":"What methodology did the authors use in the Reflexion paper?","intent":"paper_info"}
+{"id":"R03","text":"Summarize the findings of the original LoRA research paper.","intent":"paper_info"}
+{"id":"R04","text":"What are the main limitations reported in the ReAct paper?","intent":"paper_info"}
+{"id":"R05","text":"Compare the BERT and GPT architectures.","intent":"paper_comparison"}
+{"id":"R06","text":"How do ReAct and Reflexion differ in their approaches to AI agents?","intent":"paper_comparison"}
+{"id":"R07","text":"Compare LoRA with full model fine-tuning.","intent":"paper_comparison"}
+{"id":"R08","text":"What are the differences between RAG and fine-tuning for factual question answering?","intent":"paper_comparison"}
+{"id":"R09","text":"What is self-attention in deep learning?","intent":"ai_concept"}
+{"id":"R10","text":"Explain the concept of embeddings in simple terms.","intent":"ai_concept"}
+{"id":"R11","text":"What is the difference between supervised and unsupervised learning?","intent":"ai_concept"}
+{"id":"R12","text":"What does hallucination mean in large language models?","intent":"ai_concept"}
+{"id":"R13","text":"How should I design an experiment to evaluate a RAG system?","intent":"research_methods"}
+{"id":"R14","text":"What metrics should be used to evaluate an AI research assistant?","intent":"research_methods"}
+{"id":"R15","text":"How can I test whether an AI model generalizes beyond one benchmark?","intent":"research_methods"}
+{"id":"R16","text":"How should I conduct an ablation study for an AI model?","intent":"research_methods"}
+{"id":"R17","text":"What is the weather in London today?","intent":"other"}
+{"id":"R18","text":"Write a birthday message for my friend.","intent":"other"}
+{"id":"R19","text":"Suggest a recipe for chocolate cake.","intent":"other"}
+{"id":"R20","text":"Who won the FIFA World Cup in 2022?","intent":"other"}
