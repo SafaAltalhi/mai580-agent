@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Q01",
+    "question": "What is the Transformer architecture?"
+  },
+  {
+    "id": "Q02",
+    "question": "What is the difference between BERT and GPT?"
+  },
+  {
+    "id": "Q03",
+    "question": "Explain self-attention in simple terms."
+  },
+  {
+    "id": "Q04",
+    "question": "What is Retrieval-Augmented Generation and what are its limitations?"
+  },
+  {
+    "id": "Q05",
+    "question": "How does Reflexion improve an agent without updating model weights?"
+  },
+  {
+    "id": "Q06",
+    "question": "Compare the ReAct and Reflexion approaches to AI agents."
+  },
+  {
+    "id": "Q07",
+    "question": "Compare LoRA fine-tuning with full model fine-tuning."
+  },
+  {
+    "id": "Q08",
+    "question": "What are the main methodological limitations of evaluating an AI model on only one benchmark?"
+  },
+  {
+    "id": "Q09",
+    "question": "What was the exact F1 score of my private unpublished AI experiment?"
+  },
+  {
+    "id": "Q10",
+    "question": "Compare the main strengths and weaknesses of RAG and fine-tuning for improving factual question answering."
+  }
+]

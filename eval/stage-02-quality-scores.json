@@ -1,0 +1,83 @@
+{
+  "rubric": {
+    "5": "Correct, directly responsive, appropriately complete for the task, and no material unsupported assertion identified.",
+    "4": "Core answer correct, with a minor omission, overgeneralization, or imprecise detail.",
+    "3": "Core ideas partially correct but includes a consequential unsupported assertion or important omission.",
+    "2": "Several material errors or major missing content.",
+    "1": "Does not answer the question or is substantially incorrect."
+  },
+  "provisional_manual_scores": [
+    {
+      "question_id": "Q01",
+      "topic": "Transformer",
+      "stage1_quality": 5,
+      "stage2_quality": 5,
+      "rationale": "Both capture architecture, self-attention, parallelism, positional information."
+    },
+    {
+      "question_id": "Q02",
+      "topic": "BERT vs GPT",
+      "stage1_quality": 4,
+      "stage2_quality": 4,
+      "rationale": "Both capture bidirectional MLM versus causal decoding; each makes simplifying generalizations."
+    },
+    {
+      "question_id": "Q03",
+      "topic": "Self-attention",
+      "stage1_quality": 5,
+      "stage2_quality": 4,
+      "rationale": "Single-node provides an accessible explanation; workflow analogy about “cat” is less clear."
+    },
+    {
+      "question_id": "Q04",
+      "topic": "RAG limitations",
+      "stage1_quality": 5,
+      "stage2_quality": 4,
+      "rationale": "Single-node covers more relevant limitations; workflow broadly implies joint training is required for RAG."
+    },
+    {
+      "question_id": "Q05",
+      "topic": "Reflexion",
+      "stage1_quality": 4,
+      "stage2_quality": 4,
+      "rationale": "Both explain verbal feedback without weight updates, but leave the explicit episodic memory buffer underdeveloped."
+    },
+    {
+      "question_id": "Q06",
+      "topic": "ReAct vs Reflexion",
+      "stage1_quality": 5,
+      "stage2_quality": 3,
+      "rationale": "Workflow suggests Reflexion needs no external supervision and claims direct comparisons are limited without support; Reflexion can use external or internal feedback."
+    },
+    {
+      "question_id": "Q07",
+      "topic": "LoRA vs full tuning",
+      "stage1_quality": 5,
+      "stage2_quality": 4,
+      "rationale": "Both identify frozen base weights and efficiency; workflow implies full tuning is preferable for maximum accuracy, which is not universal."
+    },
+    {
+      "question_id": "Q08",
+      "topic": "Single benchmark",
+      "stage1_quality": 5,
+      "stage2_quality": 4,
+      "rationale": "Both identify generalization and bias issues; single-node explicitly includes robustness and fairness dimensions."
+    },
+    {
+      "question_id": "Q09",
+      "topic": "Private F1 score",
+      "stage1_quality": 5,
+      "stage2_quality": 5,
+      "rationale": "Both appropriately decline to invent an unavailable private F1 score."
+    },
+    {
+      "question_id": "Q10",
+      "topic": "RAG vs fine-tuning",
+      "stage1_quality": 4,
+      "stage2_quality": 4,
+      "rationale": "Both provide the key trade-offs but simplify the relationship between factual QA, reasoning and grounding."
+    }
+  ],
+  "provisional": true,
+  "source_file": "eval/stage02_results.json"
+}
