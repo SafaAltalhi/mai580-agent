@@ -151,9 +151,58 @@ def calculate_year_gap(
     }
 
 
-# Tools available to the Stage 4 agent
+# Stage 5: Additional Research Tools
+
+@tool
+def list_papers_by_year(year: int) -> dict:
+    """List AI research papers first posted to arXiv in a given year.
+
+    Search only the local research catalogue.
+    Return paper titles, identifiers, and URLs.
+    Do not search the internet.
+    """
+
+    matches = [
+        {
+            "id": paper["id"],
+            "title": paper["title"],
+            "year": paper["year"],
+            "url": paper["url"],
+        }
+        for paper in PAPERS
+        if paper["year"] == year
+    ]
+
+    return {
+        "year": year,
+        "count": len(matches),
+        "papers": matches,
+    }
+
+
+@tool
+def catalogue_statistics() -> dict:
+    """Summarize the local AI research-paper catalogue.
+
+    Return the total number of papers and counts by year
+    of first arXiv posting. Do not use external data.
+    """
+
+    counts = {}
+
+    for paper in PAPERS:
+        year = str(paper["year"])
+        counts[year] = counts.get(year, 0) + 1
+
+    return {
+        "total_papers": len(PAPERS),
+        "counts_by_year": dict(sorted(counts.items())),
+    }
+
 TOOLS = [
     get_paper,
     search_papers,
     calculate_year_gap,
+    list_papers_by_year,
+    catalogue_statistics,
 ]

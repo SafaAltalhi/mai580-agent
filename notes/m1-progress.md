@@ -119,7 +119,6 @@ Conditional routing was successfully implemented using structured-output classif
 
 The next stages will introduce tools and agent loops to address limitations that routing alone cannot resolve.
 
-
 ---
 
 ## Stage 4 — Tool Use
@@ -180,3 +179,100 @@ The system can retrieve catalogue metadata, search papers, and perform determini
 This limitation provides the motivation for Stage 5, which introduces the ReAct agent loop.
 
 Detailed experimental results are documented in `notes/stage-04-experiment.md`.
+
+
+---
+
+## Stage 5 — The Agent Loop (ReAct)
+
+### Implementation
+
+Extended the Stage 4 tool-use architecture into a ReAct agent by introducing a feedback edge from `tools` to `agent`.
+
+The resulting workflow is:
+
+START → agent → tools → agent → ... → END
+
+After executing tools, the agent can inspect their results and decide whether to call another tool or generate its final answer.
+
+Two additional tools were implemented:
+
+- `list_papers_by_year`: Retrieves catalogue papers by year.
+- `catalogue_statistics`: Calculates the total number of papers and their distribution by year.
+
+The research assistant now has five tools.
+
+A recursion limit of 12 graph steps was configured, with `GraphRecursionError` handling to provide a clear message when the execution budget is exhausted.
+
+The manually implemented LangGraph architecture was also compared with LangChain's `create_agent()` through their generated Mermaid diagrams. Both displayed a model-tool feedback loop.
+
+### Experiment Results
+
+Ten multi-step research requests were evaluated using Stage 4 and Stage 5.
+
+| Metric                                       | Stage 4 | Stage 5 |
+| -------------------------------------------- | ------: | ------: |
+| Requests without runtime errors              |   10/10 |   10/10 |
+| Required tool sequences completed            |    0/10 |   10/10 |
+| Fully completed tasks (strict manual review) |    0/10 |    7/10 |
+| Partially completed tasks                    |    9/10 |    3/10 |
+| Average latency                              |  3.08 s |  2.98 s |
+| Average tokens per request                   |     893 |   1,800 |
+| Total tokens                                 |   8,932 |  18,000 |
+| Total tool calls                             |      10 |      21 |
+| Average tool calls per request               |     1.0 |     2.1 |
+
+Stage 5 successfully executed all ten required tool sequences, compared with none in Stage 4.
+
+However, strict manual review identified three Stage 5 responses with incomplete final metadata presentation, despite successful tool execution.
+
+Stage 5 consumed approximately twice as many tokens as Stage 4. The small average latency difference cannot establish a general speed advantage.
+
+### Unnecessary Tool Calls
+
+No observed Stage 5 tool call violated the explicit sequence requested in the evaluation tasks.
+
+However, six `get_paper` calls were informationally redundant because `search_papers` already returned substantial bibliographic metadata.
+
+This illustrates that additional tool calls may satisfy instructions without necessarily adding new information.
+
+The experiment also has an architectural limitation: Stage 4 includes intent classification and direct-answer branches, whereas Stage 5 starts directly with a tool-enabled agent. Therefore, the measured differences cannot be attributed exclusively to the feedback loop.
+
+### Reflection 1: Which single edge turned the workflow into an agent?
+
+The edge `builder.add_edge("tools", "agent")` transformed the single-round workflow into a ReAct agent loop. In Stage 4, execution moved from the tools node to the final-answer node without another opportunity to select tools. The new edge returns tool results to the agent, allowing it to decide whether additional actions are necessary. This enables multi-step tasks requiring dependent tool calls.
+
+### Reflection 2: What should happen when the step budget runs out mid-task?
+
+When the step budget is exhausted, the system should stop execution rather than continue indefinitely. It should catch `GraphRecursionError` and inform the user that the request could not be completed within the allowed steps. The system should not present an unfinished task as successfully completed. A future implementation could preserve verified intermediate results and support controlled resumption.
+
+### Reflection 3: Is recursion_limit a cost control, a safety control, or both?
+
+The `recursion_limit` parameter serves as both a cost control and an operational safety control. It prevents the agent from performing an unlimited number of graph execution steps, helping constrain excessive model calls, tool use, and associated costs. It also reduces the risk of non-terminating loops and uncontrolled execution. However, it does not impose a precise monetary budget or guarantee protection against every unsafe tool operation.
+
+### Stage 5 Limitations
+
+- The agent does not retain conversation memory between separate requests.
+- The research catalogue contains only 15 papers.
+- Tool results provide metadata, not full-text research evidence.
+- Some final answers omit requested information despite correct tool execution.
+- The experiment evaluated only ten purposefully selected multi-step requests.
+- One execution per request is insufficient to establish statistical reliability.
+- The manual and prebuilt agent architectures were compared structurally, not through a separate runtime benchmark.
+
+### Stage 5 Conclusion
+
+Stage 5 successfully introduced a ReAct agent loop into the AI Research Assistant.
+
+The agent can now execute dependent tool calls over multiple rounds, overcoming a central limitation observed in Stage 4.
+
+The experiment demonstrated substantially improved tool-sequence completion, while also revealing increased token consumption, occasional incomplete answers, and potentially redundant tool calls.
+
+These findings provide a foundation for future improvements in memory, retrieval, planning, monitoring, and evaluation.
+
+Detailed evidence is available in:
+
+- `notes/stage-05-experiment-analysis.md`
+- `notes/stage-05-graphs.md`
+- `eval/stage05_comparison_results.json`
+- `eval/stage05_manual_review.csv`

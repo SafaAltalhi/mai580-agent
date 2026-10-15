@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": "R01",
+    "question": "First search the local catalogue for vision transformer papers. After reading the results, call get_paper using the first result's ID. Report the title, ID, and year."
+  },
+  {
+    "id": "R02",
+    "question": "Search the local catalogue for BERT. After obtaining its paper ID, use get_paper to retrieve its metadata and report the author and publication year."
+  },
+  {
+    "id": "R03",
+    "question": "Find the Reflexion paper using search_papers. Then use the returned ID to call get_paper and report its bibliographic details."
+  },
+  {
+    "id": "R04",
+    "question": "Search for the ReAct paper in the local catalogue. Then retrieve the complete catalogue record using get_paper with the ID returned by the search."
+  },
+  {
+    "id": "R05",
+    "question": "Search the local catalogue for LoRA. After identifying the paper, call get_paper with its ID and report its title, author, and year."
+  },
+  {
+    "id": "R06",
+    "question": "Use list_papers_by_year to find papers from 2020. Then use get_paper on the first returned paper ID and report its metadata."
+  },
+  {
+    "id": "R07",
+    "question": "List the AI research papers from 2023 using list_papers_by_year. After examining the results, use get_paper on the first listed paper."
+  },
+  {
+    "id": "R08",
+    "question": "First call catalogue_statistics to identify the year with the most papers. If years are tied, select the earliest. Then call list_papers_by_year for that year and report the paper titles."
+  },
+  {
+    "id": "R09",
+    "question": "Search the local catalogue for transformer papers. Identify the earliest paper among the returned results, then use get_paper to retrieve its complete catalogue metadata."
+  },
+  {
+    "id": "R10",
+    "question": "First search the local catalogue separately for BERT and Reflexion. After obtaining their paper IDs, call calculate_year_gap using those IDs and report the year difference."
+  }
+]

@@ -153,6 +153,33 @@ def build_stage4_graph():
     return builder.compile()
 
 
+# Stage 5: ReAct Agent Loop
+def build_stage5_graph():
+    """Build an agent that can use tools repeatedly."""
+
+    builder = StateGraph(State)
+
+    # Tool-enabled language model
+    builder.add_node("agent", agent)
+
+    # Execute requested research tools
+    builder.add_node("tools", ToolNode(TOOLS))
+
+    # Start with the agent
+    builder.add_edge(START, "agent")
+
+    # Call tools if requested; otherwise stop
+    builder.add_conditional_edges(
+        "agent",
+        tools_condition,
+    )
+
+    # Return tool results to the agent
+    builder.add_edge("tools", "agent")
+
+    return builder.compile()
+
+
 # Current application architecture
 def build_graph():
-    return build_stage4_graph()
+    return build_stage5_graph()
