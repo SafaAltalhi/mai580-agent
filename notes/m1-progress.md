@@ -118,3 +118,65 @@ Some requests overlap multiple categories, such as comparing the evaluation meth
 Conditional routing was successfully implemented using structured-output classification and five specialized answer nodes. All five automated test cases across Stages 1–3 passed. Both classifier versions achieved perfect accuracy on the selected 20-question dataset, although no improvement was observed after refining the category descriptions.
 
 The next stages will introduce tools and agent loops to address limitations that routing alone cannot resolve.
+
+
+---
+
+## Stage 4 — Tool Use
+
+### Implementation
+
+Extended the AI Research Assistant with three read-only tools using LangChain's `@tool` decorator:
+
+- `get_paper`: Retrieves bibliographic metadata from the local catalogue.
+- `search_papers`: Searches the catalogue using keywords.
+- `calculate_year_gap`: Calculates the difference between two papers' recorded years.
+
+The catalogue contains 15 AI research papers.
+
+The Stage 4 architecture uses `model.bind_tools()`, `ToolNode`, and `tools_condition` to support one round of tool execution.
+
+The Stage 1–3 architectures were preserved for testing and comparison.
+
+### Experiment Results
+
+All three tools were successfully tested independently of the LLM.
+
+The integrated agent also successfully selected and executed `get_paper` to retrieve the arXiv ID and year of "Attention Is All You Need".
+
+A separate experiment requiring two dependent tool calls demonstrated that the agent executed the initial search but did not perform the requested second tool call.
+
+The tool-description experiment showed no change in tool selection for the single request tested.
+
+### Automated Tests
+
+Four Stage 4 tests passed, covering:
+
+- Paper metadata retrieval
+- Catalogue search
+- Year-gap calculation
+- ToolNode execution
+
+The complete test suite across Stages 1–4 also passed, with 9 successful tests.
+
+### Reflection 1: Rewrite one tool docstring badly on purpose. Does tool selection change?
+
+The description of `search_papers` was deliberately replaced with the vague statement, "A generic helper that performs miscellaneous tasks." The model nevertheless selected `search_papers` in both the original and modified configurations, using the same query and limit. This suggests that the descriptive function name and explicit search request may have helped the model select the appropriate tool. However, a single test does not establish that tool descriptions are generally unimportant.
+
+### Reflection 2: Why test tools without the LLM?
+
+Testing tools independently helps separate errors in deterministic functions from errors in the model's tool selection or reasoning. It allows us to verify exact outputs, such as paper metadata and year calculations, without the variability of language-model responses. Direct tests are also faster, more reproducible, and do not require paid API calls. Once individual tools pass their tests, integrated testing can focus on whether the model selects and uses them correctly.
+
+### Reflection 3: What did the two-round request expose?
+
+The two-round request exposed the limitation of the Stage 4 tool-use architecture. The agent successfully called `search_papers` and obtained the relevant paper identifier, but it did not subsequently call `get_paper` as requested. Instead, the final response stated an intention to retrieve the metadata without executing that second operation. This occurred because the graph moves from `tools` directly to `final_answer` and then END, without returning control to the tool-enabled agent.
+
+### Stage 4 Conclusion
+
+Stage 4 successfully introduced structured tool use into the AI Research Assistant.
+
+The system can retrieve catalogue metadata, search papers, and perform deterministic calculations. However, its single-round architecture cannot perform dependent tool calls requiring another decision after observing tool results.
+
+This limitation provides the motivation for Stage 5, which introduces the ReAct agent loop.
+
+Detailed experimental results are documented in `notes/stage-04-experiment.md`.

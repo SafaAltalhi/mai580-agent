@@ -215,3 +215,52 @@ def classify_v2(state: State) -> dict:
     )
 
     return {"intent": result.intent}
+
+
+# Stage 4: Tool Use
+
+from app.tools import TOOLS
+
+# Bind the research tools to the language model
+model_with_tools = model.bind_tools(TOOLS)
+
+
+def agent(state: State) -> dict:
+    """Let the model decide whether to call a research tool."""
+
+    system = SystemMessage(
+        "You are an AI research assistant with access to "
+        "a local catalogue of 15 AI research papers. "
+        "Use the available tools to look up paper metadata, "
+        "search the catalogue, or calculate year differences. "
+        "Use tools when the question requires catalogue facts. "
+        "Do not invent paper titles, years, or citations. "
+        "The catalogue contains metadata, not full paper texts. "
+        "If information is unavailable, state the limitation."
+    )
+
+    reply = model_with_tools.invoke(
+        [system] + state["messages"]
+    )
+
+    return {"messages": [reply]}
+
+
+def final_answer(state: State) -> dict:
+    """Generate the final answer using the tool results."""
+
+    system = SystemMessage(
+        "You are an evidence-grounded AI research assistant. "
+        "Answer the user's question using the available "
+        "tool results for catalogue-specific facts. "
+        "Include arXiv links when relevant and available. "
+        "Do not claim to have read full papers. "
+        "If the tool results are insufficient, "
+        "clearly explain what cannot be verified."
+    )
+
+    reply = model.invoke(
+        [system] + state["messages"]
+    )
+
+    return {"messages": [reply]}

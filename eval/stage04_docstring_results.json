@@ -1,0 +1,28 @@
+[
+  {
+    "configuration": "original",
+    "question": "Search the local research catalogue for AI papers related to transformers. Which papers can you find?",
+    "tool_calls": [
+      {
+        "name": "search_papers",
+        "args": {
+          "query": "transformers",
+          "limit": 5
+        }
+      }
+    ]
+  },
+  {
+    "configuration": "bad_docstring",
+    "question": "Search the local research catalogue for AI papers related to transformers. Which papers can you find?",
+    "tool_calls": [
+      {
+        "name": "search_papers",
+        "args": {
+          "query": "transformers",
+          "limit": 5
+        }
+      }
+    ]
+  }
+]

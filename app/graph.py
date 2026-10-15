@@ -1,7 +1,10 @@
 
 from langgraph.graph import StateGraph, START, END
+from langgraph.prebuilt import ToolNode, tools_condition
 
 from app.state import State
+from app.tools import TOOLS
+
 from app.nodes import (
     call_model,
     analyze,
@@ -14,6 +17,8 @@ from app.nodes import (
     answer_ai_concept,
     answer_research_methods,
     answer_other,
+    agent,
+    final_answer,
 )
 
 
@@ -46,23 +51,25 @@ def build_stage2_graph():
 
 
 # Stage 3: Conditional routing
-def build_graph():
+def build_stage3_graph():
     builder = StateGraph(State)
 
-    # Classification node
     builder.add_node("classify", classify)
 
-    # Research-specific answer nodes
     builder.add_node("answer_paper_info", answer_paper_info)
-    builder.add_node("answer_paper_comparison", answer_paper_comparison)
+    builder.add_node(
+        "answer_paper_comparison",
+        answer_paper_comparison,
+    )
     builder.add_node("answer_ai_concept", answer_ai_concept)
-    builder.add_node("answer_research_methods", answer_research_methods)
+    builder.add_node(
+        "answer_research_methods",
+        answer_research_methods,
+    )
     builder.add_node("answer_other", answer_other)
 
-    # Start by classifying the user's request
     builder.add_edge(START, "classify")
 
-    # Route each intent to its corresponding answer node
     builder.add_conditional_edges(
         "classify",
         route_by_intent,
@@ -75,11 +82,77 @@ def build_graph():
         },
     )
 
-    # Every answer node terminates the workflow
-    builder.add_edge("answer_paper_info", END)
-    builder.add_edge("answer_paper_comparison", END)
+    for node in [
+        "answer_paper_info",
+        "answer_paper_comparison",
+        "answer_ai_concept",
+        "answer_research_methods",
+        "answer_other",
+    ]:
+        builder.add_edge(node, END)
+
+    return builder.compile()
+
+
+# Stage 4: Tool use (one tool round)
+def build_stage4_graph():
+    builder = StateGraph(State)
+
+    # Classify the user's research question
+    builder.add_node("classify", classify)
+
+    # Tool-enabled agent
+    builder.add_node("agent", agent)
+
+    # Execute requested tool calls
+    builder.add_node("tools", ToolNode(TOOLS))
+
+    # Generate final answer from tool results
+    builder.add_node("final_answer", final_answer)
+
+    # Answer nodes for requests that do not need tools
+    builder.add_node("answer_ai_concept", answer_ai_concept)
+    builder.add_node(
+        "answer_research_methods",
+        answer_research_methods,
+    )
+    builder.add_node("answer_other", answer_other)
+
+    # Start with classification
+    builder.add_edge(START, "classify")
+
+    # Route research-paper requests to the tool-enabled agent
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {
+            "paper_info": "agent",
+            "paper_comparison": "agent",
+            "ai_concept": "answer_ai_concept",
+            "research_methods": "answer_research_methods",
+            "other": "answer_other",
+        },
+    )
+
+    # If the agent requests tools, execute them.
+    # Otherwise, finish.
+    builder.add_conditional_edges(
+        "agent",
+        tools_condition,
+    )
+
+    # Only one tool round in Stage 4
+    builder.add_edge("tools", "final_answer")
+    builder.add_edge("final_answer", END)
+
+    # Direct answer branches
     builder.add_edge("answer_ai_concept", END)
     builder.add_edge("answer_research_methods", END)
     builder.add_edge("answer_other", END)
 
     return builder.compile()
+
+
+# Current application architecture
+def build_graph():
+    return build_stage4_graph()

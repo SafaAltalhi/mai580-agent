@@ -1,0 +1,159 @@
+
+import json
+import re
+from pathlib import Path
+
+from langchain_core.tools import tool
+
+
+# Load the local research catalogue
+CATALOGUE_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "catalogue.json"
+)
+
+PAPERS = json.loads(
+    CATALOGUE_PATH.read_text(encoding="utf-8")
+)
+
+
+def _lookup_paper(identifier: str) -> dict:
+    """Find one paper by its arXiv ID or title."""
+
+    key = identifier.strip().casefold()
+
+    if not key:
+        return {"error": "A paper identifier is required."}
+
+    exact_matches = [
+        paper for paper in PAPERS
+        if paper["id"].casefold() == key
+        or paper["title"].casefold() == key
+    ]
+
+    if len(exact_matches) == 1:
+        return exact_matches[0].copy()
+
+    matches = [
+        paper for paper in PAPERS
+        if key in paper["title"].casefold()
+    ]
+
+    if len(matches) == 1:
+        return matches[0].copy()
+
+    if len(matches) > 1:
+        return {
+            "error": "Multiple papers match this title.",
+            "matches": [
+                {"id": p["id"], "title": p["title"]}
+                for p in matches
+            ],
+        }
+
+    return {
+        "error": "Paper not found in the local catalogue.",
+        "identifier": identifier,
+    }
+
+
+@tool
+def get_paper(identifier: str) -> dict:
+    """Look up an AI research paper by arXiv ID or title.
+
+    Return bibliographic metadata from the local catalogue.
+    This tool does not retrieve or read the full paper.
+    """
+    return _lookup_paper(identifier)
+
+
+@tool
+def search_papers(query: str, limit: int = 5) -> dict:
+    """Search the local AI paper catalogue by topic or keywords.
+
+    Return matching paper metadata, not full-text evidence.
+    Use this tool to discover papers relevant to a topic.
+    """
+    if not 1 <= limit <= 15:
+        return {"error": "limit must be between 1 and 15."}
+
+    stopwords = {
+        "a", "an", "the", "of", "for", "in",
+        "on", "about", "find", "papers", "paper",
+        "search", "related", "to", "me",
+    }
+
+    terms = [
+        word for word in re.findall(
+            r"[a-z0-9]+", query.casefold()
+        )
+        if word not in stopwords
+    ]
+
+    ranked = []
+
+    for paper in PAPERS:
+        searchable = " ".join([
+            paper["title"],
+            paper["first_author"],
+            *paper["keywords"],
+        ]).casefold()
+
+        score = sum(
+            term in searchable for term in terms
+        )
+
+        if score > 0:
+            ranked.append((score, paper))
+
+    ranked.sort(key=lambda item: item[0], reverse=True)
+
+    results = [
+        paper.copy()
+        for _, paper in ranked[:limit]
+    ]
+
+    return {
+        "query": query,
+        "count": len(results),
+        "results": results,
+    }
+
+
+@tool
+def calculate_year_gap(
+    paper_a: str,
+    paper_b: str,
+) -> dict:
+    """Calculate the year gap between two catalogued AI papers.
+
+    Identify each paper by arXiv ID or title.
+    Years refer to first arXiv posting in this catalogue.
+    """
+    first = _lookup_paper(paper_a)
+    second = _lookup_paper(paper_b)
+
+    if "error" in first:
+        return {"error": "First paper: " + first["error"]}
+
+    if "error" in second:
+        return {"error": "Second paper: " + second["error"]}
+
+    gap = abs(first["year"] - second["year"])
+
+    return {
+        "paper_a": first["title"],
+        "year_a": first["year"],
+        "paper_b": second["title"],
+        "year_b": second["year"],
+        "year_gap": gap,
+    }
+
+
+# Tools available to the Stage 4 agent
+TOOLS = [
+    get_paper,
+    search_papers,
+    calculate_year_gap,
+]
