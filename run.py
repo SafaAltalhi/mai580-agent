@@ -1,25 +1,49 @@
 
+import uuid
+
 from langchain_core.messages import HumanMessage
 from langgraph.errors import GraphRecursionError
 
 from app.graph import build_graph
 
 
-# Build the current Stage 5 ReAct agent
+# Stage 6: ReAct Agent with Short-Term Memory
 graph = build_graph()
 
-# Maximum number of graph execution steps
 RECURSION_LIMIT = 12
+
+# Create a unique conversation thread
+thread_id = str(uuid.uuid4())
+
+print("AI Research Assistant — Stage 6")
+print("Short-term memory enabled.")
+print("Commands: /new, exit, quit")
 
 
 while True:
-    question = input("you> ").strip()
+    question = input("\nyou> ").strip()
 
     if question.lower() in {"exit", "quit"}:
+        print("Session ended.")
         break
+
+    # Start a new independent conversation
+    if question.lower() == "/new":
+        thread_id = str(uuid.uuid4())
+        print("agent> New conversation started.")
+        continue
 
     if not question:
         continue
+
+    # Every request in this conversation uses
+    # the same thread_id.
+    config = {
+        "configurable": {
+            "thread_id": thread_id
+        },
+        "recursion_limit": RECURSION_LIMIT,
+    }
 
     try:
         result = graph.invoke(
@@ -28,9 +52,7 @@ while True:
                     HumanMessage(content=question)
                 ]
             },
-            config={
-                "recursion_limit": RECURSION_LIMIT
-            },
+            config=config,
         )
 
         print(

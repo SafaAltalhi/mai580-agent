@@ -264,3 +264,41 @@ def final_answer(state: State) -> dict:
     )
 
     return {"messages": [reply]}
+
+
+# Stage 6: Message Trimming
+
+from langchain_core.messages import HumanMessage, trim_messages
+
+
+def agent_stage6(state: State) -> dict:
+    """Run the research agent with trimmed conversation context."""
+
+    messages = state["messages"]
+
+    # Keep up to the last 20 messages for the model
+    recent = trim_messages(
+        messages,
+        strategy="last",
+        max_tokens=20,
+        token_counter=len,
+        start_on="human",
+        include_system=True,
+        allow_partial=False,
+    )
+
+    # Preserve the latest user turn and its tool interactions
+    # if the trimming window was too small.
+    if not recent:
+        last_human = next(
+            (
+                i for i in range(len(messages) - 1, -1, -1)
+                if isinstance(messages[i], HumanMessage)
+            ),
+            0,
+        )
+        recent = messages[last_human:]
+
+    # Reuse the existing tool-enabled agent.
+    # Do not overwrite the messages stored in graph state.
+    return agent({**state, "messages": recent})

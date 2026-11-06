@@ -1,6 +1,7 @@
 
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode, tools_condition
+from langgraph.checkpoint.memory import InMemorySaver
 
 from app.state import State
 from app.tools import TOOLS
@@ -18,6 +19,7 @@ from app.nodes import (
     answer_research_methods,
     answer_other,
     agent,
+    agent_stage6,
     final_answer,
 )
 
@@ -180,6 +182,40 @@ def build_stage5_graph():
     return builder.compile()
 
 
+# Stage 6: Short-Term Memory
+
+def build_stage6_graph(checkpointer=None, trim_enabled=True):
+    """Build a ReAct agent with conversation memory."""
+
+    builder = StateGraph(State)
+
+    builder.add_node(
+    "agent",
+    agent_stage6 if trim_enabled else agent,
+)
+    builder.add_node("tools", ToolNode(TOOLS))
+
+    # ReAct loop
+    builder.add_edge(START, "agent")
+
+    builder.add_conditional_edges(
+        "agent",
+        tools_condition,
+    )
+
+    builder.add_edge("tools", "agent")
+
+    # Stage 6: Enable checkpointing
+    saver = (
+        checkpointer
+        if checkpointer is not None
+        else InMemorySaver()
+    )
+
+    return builder.compile(checkpointer=saver)
+
+
 # Current application architecture
 def build_graph():
-    return build_stage5_graph()
+    """Return the current default research assistant graph."""
+    return build_stage6_graph()

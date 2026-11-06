@@ -1,0 +1,86 @@
+[
+  {
+    "condition": "no_checkpointer",
+    "project_name_recalled": false,
+    "dataset_codeword_recalled": false,
+    "recall_score": 0,
+    "responses": [
+      {
+        "turn": 1,
+        "question": "My research project is called Cedar Nimbus, and my dataset code word is Blue Lantern. Please acknowledge briefly.",
+        "answer": "Acknowledged. Your research project is called Cedar Nimbus, and your dataset code word is Blue Lantern. How can I assist you further?"
+      },
+      {
+        "turn": 2,
+        "question": "I am using LangGraph for my research project. Please acknowledge briefly.",
+        "answer": "Acknowledged. You are using LangGraph for your research project. If you need any information or assistance related to LangGraph or your research, feel free to ask!"
+      },
+      {
+        "turn": 3,
+        "question": "What is the name of my research project? If it was not provided in this conversation, answer UNKNOWN. Do not guess.",
+        "answer": "UNKNOWN"
+      },
+      {
+        "turn": 4,
+        "question": "What is my dataset code word? If it was not provided in this conversation, answer UNKNOWN. Do not guess.",
+        "answer": "UNKNOWN"
+      }
+    ]
+  },
+  {
+    "condition": "same_thread",
+    "project_name_recalled": true,
+    "dataset_codeword_recalled": true,
+    "recall_score": 2,
+    "responses": [
+      {
+        "turn": 1,
+        "question": "My research project is called Cedar Nimbus, and my dataset code word is Blue Lantern. Please acknowledge briefly.",
+        "answer": "Acknowledged. Your research project is called Cedar Nimbus, and your dataset code word is Blue Lantern. How can I assist you further?"
+      },
+      {
+        "turn": 2,
+        "question": "I am using LangGraph for my research project. Please acknowledge briefly.",
+        "answer": "Acknowledged. You are using LangGraph for your research project. How can I assist you further?"
+      },
+      {
+        "turn": 3,
+        "question": "What is the name of my research project? If it was not provided in this conversation, answer UNKNOWN. Do not guess.",
+        "answer": "Your research project is called Cedar Nimbus."
+      },
+      {
+        "turn": 4,
+        "question": "What is my dataset code word? If it was not provided in this conversation, answer UNKNOWN. Do not guess.",
+        "answer": "Your dataset code word is Blue Lantern."
+      }
+    ]
+  },
+  {
+    "condition": "new_thread_per_turn",
+    "project_name_recalled": false,
+    "dataset_codeword_recalled": false,
+    "recall_score": 0,
+    "responses": [
+      {
+        "turn": 1,
+        "question": "My research project is called Cedar Nimbus, and my dataset code word is Blue Lantern. Please acknowledge briefly.",
+        "answer": "Acknowledged. Your research project is called Cedar Nimbus, and your dataset code word is Blue Lantern. How can I assist you further?"
+      },
+      {
+        "turn": 2,
+        "question": "I am using LangGraph for my research project. Please acknowledge briefly.",
+        "answer": "Acknowledged. You are using LangGraph for your research project. If you need any specific information or assistance related to LangGraph or your research, feel free to ask!"
+      },
+      {
+        "turn": 3,
+        "question": "What is the name of my research project? If it was not provided in this conversation, answer UNKNOWN. Do not guess.",
+        "answer": "UNKNOWN"
+      },
+      {
+        "turn": 4,
+        "question": "What is my dataset code word? If it was not provided in this conversation, answer UNKNOWN. Do not guess.",
+        "answer": "UNKNOWN"
+      }
+    ]
+  }
+]

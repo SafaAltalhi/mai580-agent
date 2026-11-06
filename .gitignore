@@ -227,3 +227,6 @@ __marimo__/
 # Local Python virtual environments
 .venv/
 venv/
+# Stage 6 local conversation memory
+stage06_memory.db
+stage06_memory.db-*
