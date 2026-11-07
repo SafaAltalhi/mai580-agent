@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from langchain_core.tools import tool
+from app.rag import search_policies
 
 
 # Load the local research catalogue
@@ -205,4 +206,5 @@ TOOLS = [
     calculate_year_gap,
     list_papers_by_year,
     catalogue_statistics,
+    search_policies,
 ]

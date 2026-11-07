@@ -1,0 +1,580 @@
+{
+  "experiment": "Stage 8 Retrieval Evaluation",
+  "corpus": "Synthetic research-policy documents",
+  "metric": "Hit@4",
+  "results": [
+    {
+      "chunk_size": 400,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "total_chunks": 78,
+      "total_questions": 15,
+      "hits": 15,
+      "hit_rate": 1.0,
+      "questions": [
+        {
+          "id": "Q01",
+          "question": "When must material generative AI use be disclosed in a research manuscript?",
+          "correct_source": "ai_tools_policy.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "ai_tools_policy.md",
+            "ai_tools_policy.md",
+            "authorship_contributions.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q02",
+          "question": "Can a generative AI model be listed as an author of a research paper?",
+          "correct_source": "authorship_contributions.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "authorship_contributions.md",
+            "authorship_contributions.md",
+            "ai_tools_policy.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q03",
+          "question": "What should I do if I cannot verify an AI-suggested scholarly citation?",
+          "correct_source": "citation_source_verification.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "ai_tools_policy.md",
+            "citation_source_verification.md",
+            "ai_tools_policy.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q04",
+          "question": "What must a systematic literature review protocol contain before screening?",
+          "correct_source": "literature_review_protocol.md",
+          "retrieved_sources": [
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "literature_review_protocol.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q05",
+          "question": "What should reviewers record when excluding a full-text study?",
+          "correct_source": "literature_review_protocol.md",
+          "retrieved_sources": [
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "literature_review_protocol.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q06",
+          "question": "How long must non-restricted research data be retained in the example institute?",
+          "correct_source": "research_data_management.md",
+          "retrieved_sources": [
+            "research_data_management.md",
+            "research_data_management.md",
+            "privacy_confidentiality.md",
+            "research_data_management.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q07",
+          "question": "Where should restricted research datasets be stored?",
+          "correct_source": "privacy_confidentiality.md",
+          "retrieved_sources": [
+            "privacy_confidentiality.md",
+            "privacy_confidentiality.md",
+            "research_data_management.md",
+            "privacy_confidentiality.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q08",
+          "question": "When must a research team obtain ethics approval for human interviews?",
+          "correct_source": "human_subjects_approval.md",
+          "retrieved_sources": [
+            "human_subjects_approval.md",
+            "human_subjects_approval.md",
+            "human_subjects_approval.md",
+            "human_subjects_approval.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q09",
+          "question": "What information belongs in a computational replication package?",
+          "correct_source": "reproducibility_code.md",
+          "retrieved_sources": [
+            "reproducibility_code.md",
+            "reproducibility_code.md",
+            "reproducibility_code.md",
+            "reproducibility_code.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q10",
+          "question": "What makes a researcher eligible for authorship?",
+          "correct_source": "authorship_contributions.md",
+          "retrieved_sources": [
+            "authorship_contributions.md",
+            "authorship_contributions.md",
+            "authorship_contributions.md",
+            "research_collaboration.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q11",
+          "question": "How should collaborators resolve conflicting versions of a research result?",
+          "correct_source": "research_collaboration.md",
+          "retrieved_sources": [
+            "research_collaboration.md",
+            "research_collaboration.md",
+            "research_collaboration.md",
+            "research_integrity.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q12",
+          "question": "May a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+          "correct_source": "peer_review_preprints.md",
+          "retrieved_sources": [
+            "peer_review_preprints.md",
+            "peer_review_preprints.md",
+            "peer_review_preprints.md",
+            "peer_review_preprints.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q13",
+          "question": "Can a student withdraw from a research training project after week 10?",
+          "correct_source": "research_project_withdrawal.md",
+          "retrieved_sources": [
+            "research_project_withdrawal.md",
+            "research_project_withdrawal.md",
+            "research_project_withdrawal.md",
+            "research_project_withdrawal.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q14",
+          "question": "How frequently must researchers update their project research log?",
+          "correct_source": "research_integrity.md",
+          "retrieved_sources": [
+            "research_integrity.md",
+            "research_integrity.md",
+            "research_data_management.md",
+            "research_integrity.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q15",
+          "question": "What does the simulated policy require researchers to verify after using AI?",
+          "correct_source": "ai_tools_policy.md",
+          "retrieved_sources": [
+            "authorship_contributions.md",
+            "ai_tools_policy.md",
+            "ai_tools_policy.md",
+            "ai_tools_policy.md"
+          ],
+          "hit_at_4": true
+        }
+      ]
+    },
+    {
+      "chunk_size": 800,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "total_chunks": 36,
+      "total_questions": 15,
+      "hits": 15,
+      "hit_rate": 1.0,
+      "questions": [
+        {
+          "id": "Q01",
+          "question": "When must material generative AI use be disclosed in a research manuscript?",
+          "correct_source": "ai_tools_policy.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "ai_tools_policy.md",
+            "peer_review_preprints.md",
+            "human_subjects_approval.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q02",
+          "question": "Can a generative AI model be listed as an author of a research paper?",
+          "correct_source": "authorship_contributions.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "authorship_contributions.md",
+            "peer_review_preprints.md",
+            "authorship_contributions.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q03",
+          "question": "What should I do if I cannot verify an AI-suggested scholarly citation?",
+          "correct_source": "citation_source_verification.md",
+          "retrieved_sources": [
+            "citation_source_verification.md",
+            "ai_tools_policy.md",
+            "citation_source_verification.md",
+            "literature_review_protocol.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q04",
+          "question": "What must a systematic literature review protocol contain before screening?",
+          "correct_source": "literature_review_protocol.md",
+          "retrieved_sources": [
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "human_subjects_approval.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q05",
+          "question": "What should reviewers record when excluding a full-text study?",
+          "correct_source": "literature_review_protocol.md",
+          "retrieved_sources": [
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "research_integrity.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q06",
+          "question": "How long must non-restricted research data be retained in the example institute?",
+          "correct_source": "research_data_management.md",
+          "retrieved_sources": [
+            "research_data_management.md",
+            "research_data_management.md",
+            "privacy_confidentiality.md",
+            "research_integrity.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q07",
+          "question": "Where should restricted research datasets be stored?",
+          "correct_source": "privacy_confidentiality.md",
+          "retrieved_sources": [
+            "privacy_confidentiality.md",
+            "research_data_management.md",
+            "privacy_confidentiality.md",
+            "research_data_management.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q08",
+          "question": "When must a research team obtain ethics approval for human interviews?",
+          "correct_source": "human_subjects_approval.md",
+          "retrieved_sources": [
+            "human_subjects_approval.md",
+            "human_subjects_approval.md",
+            "human_subjects_approval.md",
+            "privacy_confidentiality.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q09",
+          "question": "What information belongs in a computational replication package?",
+          "correct_source": "reproducibility_code.md",
+          "retrieved_sources": [
+            "reproducibility_code.md",
+            "reproducibility_code.md",
+            "reproducibility_code.md",
+            "authorship_contributions.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q10",
+          "question": "What makes a researcher eligible for authorship?",
+          "correct_source": "authorship_contributions.md",
+          "retrieved_sources": [
+            "authorship_contributions.md",
+            "authorship_contributions.md",
+            "peer_review_preprints.md",
+            "research_collaboration.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q11",
+          "question": "How should collaborators resolve conflicting versions of a research result?",
+          "correct_source": "research_collaboration.md",
+          "retrieved_sources": [
+            "research_collaboration.md",
+            "research_collaboration.md",
+            "research_collaboration.md",
+            "peer_review_preprints.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q12",
+          "question": "May a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+          "correct_source": "peer_review_preprints.md",
+          "retrieved_sources": [
+            "peer_review_preprints.md",
+            "peer_review_preprints.md",
+            "ai_tools_policy.md",
+            "privacy_confidentiality.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q13",
+          "question": "Can a student withdraw from a research training project after week 10?",
+          "correct_source": "research_project_withdrawal.md",
+          "retrieved_sources": [
+            "research_project_withdrawal.md",
+            "research_project_withdrawal.md",
+            "research_data_management.md",
+            "human_subjects_approval.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q14",
+          "question": "How frequently must researchers update their project research log?",
+          "correct_source": "research_integrity.md",
+          "retrieved_sources": [
+            "research_integrity.md",
+            "research_integrity.md",
+            "research_integrity.md",
+            "research_collaboration.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q15",
+          "question": "What does the simulated policy require researchers to verify after using AI?",
+          "correct_source": "ai_tools_policy.md",
+          "retrieved_sources": [
+            "human_subjects_approval.md",
+            "ai_tools_policy.md",
+            "ai_tools_policy.md",
+            "human_subjects_approval.md"
+          ],
+          "hit_at_4": true
+        }
+      ]
+    },
+    {
+      "chunk_size": 1600,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "total_chunks": 19,
+      "total_questions": 15,
+      "hits": 15,
+      "hit_rate": 1.0,
+      "questions": [
+        {
+          "id": "Q01",
+          "question": "When must material generative AI use be disclosed in a research manuscript?",
+          "correct_source": "ai_tools_policy.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "authorship_contributions.md",
+            "privacy_confidentiality.md",
+            "peer_review_preprints.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q02",
+          "question": "Can a generative AI model be listed as an author of a research paper?",
+          "correct_source": "authorship_contributions.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "authorship_contributions.md",
+            "ai_tools_policy.md",
+            "peer_review_preprints.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q03",
+          "question": "What should I do if I cannot verify an AI-suggested scholarly citation?",
+          "correct_source": "citation_source_verification.md",
+          "retrieved_sources": [
+            "citation_source_verification.md",
+            "literature_review_protocol.md",
+            "ai_tools_policy.md",
+            "ai_tools_policy.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q04",
+          "question": "What must a systematic literature review protocol contain before screening?",
+          "correct_source": "literature_review_protocol.md",
+          "retrieved_sources": [
+            "literature_review_protocol.md",
+            "peer_review_preprints.md",
+            "human_subjects_approval.md",
+            "research_collaboration.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q05",
+          "question": "What should reviewers record when excluding a full-text study?",
+          "correct_source": "literature_review_protocol.md",
+          "retrieved_sources": [
+            "literature_review_protocol.md",
+            "literature_review_protocol.md",
+            "human_subjects_approval.md",
+            "citation_source_verification.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q06",
+          "question": "How long must non-restricted research data be retained in the example institute?",
+          "correct_source": "research_data_management.md",
+          "retrieved_sources": [
+            "research_data_management.md",
+            "privacy_confidentiality.md",
+            "research_integrity.md",
+            "research_data_management.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q07",
+          "question": "Where should restricted research datasets be stored?",
+          "correct_source": "privacy_confidentiality.md",
+          "retrieved_sources": [
+            "privacy_confidentiality.md",
+            "research_data_management.md",
+            "ai_tools_policy.md",
+            "reproducibility_code.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q08",
+          "question": "When must a research team obtain ethics approval for human interviews?",
+          "correct_source": "human_subjects_approval.md",
+          "retrieved_sources": [
+            "human_subjects_approval.md",
+            "privacy_confidentiality.md",
+            "ai_tools_policy.md",
+            "literature_review_protocol.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q09",
+          "question": "What information belongs in a computational replication package?",
+          "correct_source": "reproducibility_code.md",
+          "retrieved_sources": [
+            "reproducibility_code.md",
+            "research_collaboration.md",
+            "research_data_management.md",
+            "privacy_confidentiality.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q10",
+          "question": "What makes a researcher eligible for authorship?",
+          "correct_source": "authorship_contributions.md",
+          "retrieved_sources": [
+            "authorship_contributions.md",
+            "research_collaboration.md",
+            "ai_tools_policy.md",
+            "research_integrity.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q11",
+          "question": "How should collaborators resolve conflicting versions of a research result?",
+          "correct_source": "research_collaboration.md",
+          "retrieved_sources": [
+            "research_collaboration.md",
+            "reproducibility_code.md",
+            "research_integrity.md",
+            "peer_review_preprints.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q12",
+          "question": "May a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+          "correct_source": "peer_review_preprints.md",
+          "retrieved_sources": [
+            "peer_review_preprints.md",
+            "privacy_confidentiality.md",
+            "ai_tools_policy.md",
+            "ai_tools_policy.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q13",
+          "question": "Can a student withdraw from a research training project after week 10?",
+          "correct_source": "research_project_withdrawal.md",
+          "retrieved_sources": [
+            "research_project_withdrawal.md",
+            "research_collaboration.md",
+            "research_data_management.md",
+            "privacy_confidentiality.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q14",
+          "question": "How frequently must researchers update their project research log?",
+          "correct_source": "research_integrity.md",
+          "retrieved_sources": [
+            "research_integrity.md",
+            "research_integrity.md",
+            "research_collaboration.md",
+            "research_data_management.md"
+          ],
+          "hit_at_4": true
+        },
+        {
+          "id": "Q15",
+          "question": "What does the simulated policy require researchers to verify after using AI?",
+          "correct_source": "ai_tools_policy.md",
+          "retrieved_sources": [
+            "ai_tools_policy.md",
+            "ai_tools_policy.md",
+            "human_subjects_approval.md",
+            "authorship_contributions.md"
+          ],
+          "hit_at_4": true
+        }
+      ]
+    }
+  ]
+}

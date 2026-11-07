@@ -1,0 +1,648 @@
+{
+  "method": "Offline extraction of .md filenames inside citation brackets. This is NOT a groundedness assessment.",
+  "source_file": "stage08_model_comparison.json",
+  "summary": {
+    "no_rag": {
+      "count": 15,
+      "original_expected_source_cited": 0,
+      "audited_expected_source_cited": 0,
+      "records_changed_by_citation_parser": [],
+      "cited_files_outside_retrieved_set": []
+    },
+    "workflow_rag": {
+      "count": 15,
+      "original_expected_source_cited": 12,
+      "audited_expected_source_cited": 15,
+      "records_changed_by_citation_parser": [
+        "Q03",
+        "Q05",
+        "Q12"
+      ],
+      "cited_files_outside_retrieved_set": []
+    },
+    "agentic_rag": {
+      "count": 15,
+      "original_expected_source_cited": 14,
+      "audited_expected_source_cited": 15,
+      "records_changed_by_citation_parser": [
+        "Q12"
+      ],
+      "cited_files_outside_retrieved_set": []
+    }
+  },
+  "records": [
+    {
+      "id": "Q01",
+      "mode": "no_rag",
+      "correct_source": "ai_tools_policy.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q01",
+      "mode": "workflow_rag",
+      "correct_source": "ai_tools_policy.md",
+      "original_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "audited_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q01",
+      "mode": "agentic_rag",
+      "correct_source": "ai_tools_policy.md",
+      "original_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "audited_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q02",
+      "mode": "no_rag",
+      "correct_source": "authorship_contributions.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q02",
+      "mode": "workflow_rag",
+      "correct_source": "authorship_contributions.md",
+      "original_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "audited_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q02",
+      "mode": "agentic_rag",
+      "correct_source": "authorship_contributions.md",
+      "original_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "audited_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q03",
+      "mode": "no_rag",
+      "correct_source": "citation_source_verification.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q03",
+      "mode": "workflow_rag",
+      "correct_source": "citation_source_verification.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [
+        "ai_tools_policy.md",
+        "citation_source_verification.md"
+      ],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q03",
+      "mode": "agentic_rag",
+      "correct_source": "citation_source_verification.md",
+      "original_cited_sources": [
+        "ai_tools_policy.md",
+        "citation_source_verification.md"
+      ],
+      "audited_cited_sources": [
+        "ai_tools_policy.md",
+        "citation_source_verification.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q04",
+      "mode": "no_rag",
+      "correct_source": "literature_review_protocol.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q04",
+      "mode": "workflow_rag",
+      "correct_source": "literature_review_protocol.md",
+      "original_cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "audited_cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q04",
+      "mode": "agentic_rag",
+      "correct_source": "literature_review_protocol.md",
+      "original_cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "audited_cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q05",
+      "mode": "no_rag",
+      "correct_source": "literature_review_protocol.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q05",
+      "mode": "workflow_rag",
+      "correct_source": "literature_review_protocol.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q05",
+      "mode": "agentic_rag",
+      "correct_source": "literature_review_protocol.md",
+      "original_cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "audited_cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q06",
+      "mode": "no_rag",
+      "correct_source": "research_data_management.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q06",
+      "mode": "workflow_rag",
+      "correct_source": "research_data_management.md",
+      "original_cited_sources": [
+        "research_data_management.md"
+      ],
+      "audited_cited_sources": [
+        "research_data_management.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q06",
+      "mode": "agentic_rag",
+      "correct_source": "research_data_management.md",
+      "original_cited_sources": [
+        "research_data_management.md"
+      ],
+      "audited_cited_sources": [
+        "research_data_management.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q07",
+      "mode": "no_rag",
+      "correct_source": "privacy_confidentiality.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q07",
+      "mode": "workflow_rag",
+      "correct_source": "privacy_confidentiality.md",
+      "original_cited_sources": [
+        "privacy_confidentiality.md"
+      ],
+      "audited_cited_sources": [
+        "privacy_confidentiality.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q07",
+      "mode": "agentic_rag",
+      "correct_source": "privacy_confidentiality.md",
+      "original_cited_sources": [
+        "privacy_confidentiality.md"
+      ],
+      "audited_cited_sources": [
+        "privacy_confidentiality.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q08",
+      "mode": "no_rag",
+      "correct_source": "human_subjects_approval.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q08",
+      "mode": "workflow_rag",
+      "correct_source": "human_subjects_approval.md",
+      "original_cited_sources": [
+        "human_subjects_approval.md"
+      ],
+      "audited_cited_sources": [
+        "human_subjects_approval.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q08",
+      "mode": "agentic_rag",
+      "correct_source": "human_subjects_approval.md",
+      "original_cited_sources": [
+        "human_subjects_approval.md"
+      ],
+      "audited_cited_sources": [
+        "human_subjects_approval.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q09",
+      "mode": "no_rag",
+      "correct_source": "reproducibility_code.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q09",
+      "mode": "workflow_rag",
+      "correct_source": "reproducibility_code.md",
+      "original_cited_sources": [
+        "reproducibility_code.md"
+      ],
+      "audited_cited_sources": [
+        "reproducibility_code.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q09",
+      "mode": "agentic_rag",
+      "correct_source": "reproducibility_code.md",
+      "original_cited_sources": [
+        "reproducibility_code.md"
+      ],
+      "audited_cited_sources": [
+        "reproducibility_code.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q10",
+      "mode": "no_rag",
+      "correct_source": "authorship_contributions.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q10",
+      "mode": "workflow_rag",
+      "correct_source": "authorship_contributions.md",
+      "original_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "audited_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q10",
+      "mode": "agentic_rag",
+      "correct_source": "authorship_contributions.md",
+      "original_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "audited_cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q11",
+      "mode": "no_rag",
+      "correct_source": "research_collaboration.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q11",
+      "mode": "workflow_rag",
+      "correct_source": "research_collaboration.md",
+      "original_cited_sources": [
+        "research_collaboration.md"
+      ],
+      "audited_cited_sources": [
+        "research_collaboration.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q11",
+      "mode": "agentic_rag",
+      "correct_source": "research_collaboration.md",
+      "original_cited_sources": [
+        "research_collaboration.md"
+      ],
+      "audited_cited_sources": [
+        "research_collaboration.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q12",
+      "mode": "no_rag",
+      "correct_source": "peer_review_preprints.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q12",
+      "mode": "workflow_rag",
+      "correct_source": "peer_review_preprints.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [
+        "ai_tools_policy.md",
+        "peer_review_preprints.md",
+        "privacy_confidentiality.md"
+      ],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q12",
+      "mode": "agentic_rag",
+      "correct_source": "peer_review_preprints.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [
+        "ai_tools_policy.md",
+        "peer_review_preprints.md"
+      ],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q13",
+      "mode": "no_rag",
+      "correct_source": "research_project_withdrawal.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q13",
+      "mode": "workflow_rag",
+      "correct_source": "research_project_withdrawal.md",
+      "original_cited_sources": [
+        "research_project_withdrawal.md"
+      ],
+      "audited_cited_sources": [
+        "research_project_withdrawal.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q13",
+      "mode": "agentic_rag",
+      "correct_source": "research_project_withdrawal.md",
+      "original_cited_sources": [
+        "research_project_withdrawal.md"
+      ],
+      "audited_cited_sources": [
+        "research_project_withdrawal.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q14",
+      "mode": "no_rag",
+      "correct_source": "research_integrity.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q14",
+      "mode": "workflow_rag",
+      "correct_source": "research_integrity.md",
+      "original_cited_sources": [
+        "research_integrity.md"
+      ],
+      "audited_cited_sources": [
+        "research_integrity.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q14",
+      "mode": "agentic_rag",
+      "correct_source": "research_integrity.md",
+      "original_cited_sources": [
+        "research_integrity.md"
+      ],
+      "audited_cited_sources": [
+        "research_integrity.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q15",
+      "mode": "no_rag",
+      "correct_source": "ai_tools_policy.md",
+      "original_cited_sources": [],
+      "audited_cited_sources": [],
+      "original_expected_source_cited": false,
+      "audited_expected_source_cited": false,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q15",
+      "mode": "workflow_rag",
+      "correct_source": "ai_tools_policy.md",
+      "original_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "audited_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    },
+    {
+      "id": "Q15",
+      "mode": "agentic_rag",
+      "correct_source": "ai_tools_policy.md",
+      "original_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "audited_cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "original_expected_source_cited": true,
+      "audited_expected_source_cited": true,
+      "all_citations_in_retrieved_source_names": true,
+      "cited_sources_not_in_retrieval_list": []
+    }
+  ]
+}

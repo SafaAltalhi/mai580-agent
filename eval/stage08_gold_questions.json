@@ -1,0 +1,92 @@
+[
+  {
+    "id": "Q01",
+    "question": "When must material generative AI use be disclosed in a research manuscript?",
+    "correct_source": "ai_tools_policy.md",
+    "reference_answer": "Disclose the tool name, purpose, and affected work in methods or acknowledgements."
+  },
+  {
+    "id": "Q02",
+    "question": "Can a generative AI model be listed as an author of a research paper?",
+    "correct_source": "authorship_contributions.md",
+    "reference_answer": "No; AI systems cannot accept author accountability."
+  },
+  {
+    "id": "Q03",
+    "question": "What should I do if I cannot verify an AI-suggested scholarly citation?",
+    "correct_source": "citation_source_verification.md",
+    "reference_answer": "Mark it unverified and remove from final references until confirmed."
+  },
+  {
+    "id": "Q04",
+    "question": "What must a systematic literature review protocol contain before screening?",
+    "correct_source": "literature_review_protocol.md",
+    "reference_answer": "Question, databases, searches, criteria, date range, screening and synthesis approach."
+  },
+  {
+    "id": "Q05",
+    "question": "What should reviewers record when excluding a full-text study?",
+    "correct_source": "literature_review_protocol.md",
+    "reference_answer": "A reason for exclusion linked to the study record identifier."
+  },
+  {
+    "id": "Q06",
+    "question": "How long must non-restricted research data be retained in the example institute?",
+    "correct_source": "research_data_management.md",
+    "reference_answer": "Five years after the final project report, unless stronger rules apply."
+  },
+  {
+    "id": "Q07",
+    "question": "Where should restricted research datasets be stored?",
+    "correct_source": "privacy_confidentiality.md",
+    "reference_answer": "Only in the approved encrypted research workspace."
+  },
+  {
+    "id": "Q08",
+    "question": "When must a research team obtain ethics approval for human interviews?",
+    "correct_source": "human_subjects_approval.md",
+    "reference_answer": "Before recruitment begins, or obtain a documented exemption."
+  },
+  {
+    "id": "Q09",
+    "question": "What information belongs in a computational replication package?",
+    "correct_source": "reproducibility_code.md",
+    "reference_answer": "Code version, dependencies, instructions, seeds, data references, and outputs."
+  },
+  {
+    "id": "Q10",
+    "question": "What makes a researcher eligible for authorship?",
+    "correct_source": "authorship_contributions.md",
+    "reference_answer": "Substantial intellectual contribution, drafting or revision, approval, and accountability."
+  },
+  {
+    "id": "Q11",
+    "question": "How should collaborators resolve conflicting versions of a research result?",
+    "correct_source": "research_collaboration.md",
+    "reference_answer": "Lead compares data, code, assumptions, documents discrepancy, and approves reconciliation."
+  },
+  {
+    "id": "Q12",
+    "question": "May a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+    "correct_source": "peer_review_preprints.md",
+    "reference_answer": "No, absent editor authorization and an approved service."
+  },
+  {
+    "id": "Q13",
+    "question": "Can a student withdraw from a research training project after week 10?",
+    "correct_source": "research_project_withdrawal.md",
+    "reference_answer": "Ordinary withdrawal is not allowed; documented exceptional requests can be reviewed."
+  },
+  {
+    "id": "Q14",
+    "question": "How frequently must researchers update their project research log?",
+    "correct_source": "research_integrity.md",
+    "reference_answer": "At least once each working week and for significant decisions or corrections."
+  },
+  {
+    "id": "Q15",
+    "question": "What does the simulated policy require researchers to verify after using AI?",
+    "correct_source": "ai_tools_policy.md",
+    "reference_answer": "Independently verify facts, references, quotations, numbers, and code behavior."
+  }
+]

@@ -1,0 +1,870 @@
+{
+  "experiment": "MAI580 Stage 8: No RAG vs Workflow RAG vs Agentic RAG",
+  "corpus_type": "Synthetic educational research-policy documents",
+  "model": "gpt-4.1-mini",
+  "token_scope": "LLM tokens only; excludes embedding usage",
+  "records": [
+    {
+      "id": "Q01",
+      "mode": "no_rag",
+      "question": "When must material generative AI use be disclosed in a research manuscript?",
+      "correct_source": "ai_tools_policy.md",
+      "reference_answer": "Disclose the tool name, purpose, and affected work in methods or acknowledgements.",
+      "answer": "There is no universally fixed rule for when material generative AI use must be disclosed in a research manuscript, as requirements vary by journal, publisher, and discipline. However, common emerging practices include:\n\n- **Disclosure when AI tools have contributed substantially to the content**: If generative AI (e.g., ChatGPT, GPT-4, or similar) has been used to draft, edit, or generate significant portions of the manuscript text, figures, or data, authors are generally expected to disclose this use.\n\n- **Acknowledgment in the methods or acknowledgments section**: Some journals request that authors specify which AI tools were used and how, often in the methods section or a dedicated disclosure statement.\n\n- **Compliance with journal or publisher policies**: Many publishers (e.g., Elsevier, Springer Nature, PLOS) have recently updated their editorial policies to require explicit disclosure of AI-assisted writing or content generation.\n\n- **Ethical considerations**: Disclosure helps maintain transparency, allows reviewers and readers to assess the role of AI in the research communication, and addresses concerns about originality and authorship.\n\nBecause policies are evolving rapidly, authors should consult the specific journal’s author guidelines or editorial policies before submission. If no explicit policy exists, a best practice is to disclose any material use of generative AI tools to ensure transparency.\n\nIn summary, material generative AI use should be disclosed whenever it has meaningfully contributed to the manuscript’s content or presentation, following the relevant journal’s instructions.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 73,
+      "output_tokens": 296,
+      "total_llm_tokens": 369
+    },
+    {
+      "id": "Q01",
+      "mode": "workflow_rag",
+      "question": "When must material generative AI use be disclosed in a research manuscript?",
+      "correct_source": "ai_tools_policy.md",
+      "reference_answer": "Disclose the tool name, purpose, and affected work in methods or acknowledgements.",
+      "answer": "Material generative AI use must be disclosed in a research manuscript when it materially influences the submitted work. The disclosure should include the tool name, the purpose of use, and the portions of the work affected. This information should be provided in a methods note or acknowledgements section. Minor spelling corrections do not require individual disclosure. Additionally, the disclosure should distinguish between AI-suggested ideas and human-validated findings [ai_tools_policy.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "human_subjects_approval.md",
+        "peer_review_preprints.md"
+      ],
+      "cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 737,
+      "output_tokens": 87,
+      "total_llm_tokens": 824
+    },
+    {
+      "id": "Q01",
+      "mode": "agentic_rag",
+      "question": "When must material generative AI use be disclosed in a research manuscript?",
+      "correct_source": "ai_tools_policy.md",
+      "reference_answer": "Disclose the tool name, purpose, and affected work in methods or acknowledgements.",
+      "answer": "Material use of generative AI in a research manuscript must be disclosed when it materially influences the submitted work. The disclosure should include the AI tool name, the purpose of its use, and the portions of the work affected. This information should be provided in a methods note or acknowledgements section. Minor spelling corrections do not require disclosure. The disclosure should also distinguish between AI-suggested ideas and human-validated findings. Researchers remain responsible for verifying all AI-assisted content before submission [ai_tools_policy.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "authorship_contributions.md",
+        "peer_review_preprints.md"
+      ],
+      "cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1214,
+      "output_tokens": 125,
+      "total_llm_tokens": 1339
+    },
+    {
+      "id": "Q02",
+      "mode": "no_rag",
+      "question": "Can a generative AI model be listed as an author of a research paper?",
+      "correct_source": "authorship_contributions.md",
+      "reference_answer": "No; AI systems cannot accept author accountability.",
+      "answer": "Currently, generative AI models cannot be listed as authors of research papers. Authorship typically requires the ability to take responsibility for the content, contribute intellectually, and approve the final manuscript. Since AI models lack consciousness, accountability, and legal personhood, they do not meet these criteria.\n\nMost academic publishers and ethical guidelines (such as those from the International Committee of Medical Journal Editors, ICMJE) specify that authors must be human individuals who can be held accountable for the work. Instead, the use of generative AI tools should be transparently acknowledged in the methods or acknowledgments sections of the paper.\n\nIf you are preparing a manuscript, it is best to check the specific authorship and disclosure policies of the journal or conference to which you are submitting, as policies may vary and evolve over time.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 75,
+      "output_tokens": 160,
+      "total_llm_tokens": 235
+    },
+    {
+      "id": "Q02",
+      "mode": "workflow_rag",
+      "question": "Can a generative AI model be listed as an author of a research paper?",
+      "correct_source": "authorship_contributions.md",
+      "reference_answer": "No; AI systems cannot accept author accountability.",
+      "answer": "A generative AI model cannot be listed as an author of a research paper under the simulated policy because it cannot accept accountability for the work or approve the final manuscript. Human researchers remain responsible for verifying any AI-assisted content and must disclose material uses of AI tools in the work. Authorship requires substantial intellectual contribution, approval of the submitted version, and willingness to take responsibility, criteria that AI systems cannot fulfill [authorship_contributions.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "authorship_contributions.md",
+        "peer_review_preprints.md"
+      ],
+      "cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 753,
+      "output_tokens": 87,
+      "total_llm_tokens": 840
+    },
+    {
+      "id": "Q02",
+      "mode": "agentic_rag",
+      "question": "Can a generative AI model be listed as an author of a research paper?",
+      "correct_source": "authorship_contributions.md",
+      "reference_answer": "No; AI systems cannot accept author accountability.",
+      "answer": "A generative AI system cannot be listed as an author of a research paper under the simulated policy because it cannot accept accountability for the work or approve the final manuscript. Human researchers remain responsible for verifying any AI-assisted content and must disclose material uses of AI tools in their work. Therefore, while generative AI can assist in research, it should not be credited as an author. \n\nThis is stated in the authorship policy excerpt: \"A generative AI system cannot be listed as an author under this simulated policy because it cannot accept accountability for the work or approve the final manuscript\" [authorship_contributions.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "authorship_contributions.md",
+        "literature_review_protocol.md",
+        "peer_review_preprints.md"
+      ],
+      "cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1161,
+      "output_tokens": 147,
+      "total_llm_tokens": 1308
+    },
+    {
+      "id": "Q03",
+      "mode": "no_rag",
+      "question": "What should I do if I cannot verify an AI-suggested scholarly citation?",
+      "correct_source": "citation_source_verification.md",
+      "reference_answer": "Mark it unverified and remove from final references until confirmed.",
+      "answer": "If you cannot verify an AI-suggested scholarly citation, the best practice is to treat it with caution and avoid relying on it as a confirmed source. Specifically, you should:\n\n1. **Attempt to Locate the Citation:** Use academic databases (e.g., Google Scholar, PubMed, Web of Science), library catalogs, or publisher websites to search for the citation details (author, title, journal, year).\n\n2. **Check for Accuracy:** Verify that the citation matches a real publication, including correct authorship, title, journal name, volume, issue, pages, and DOI if available.\n\n3. **Consult Trusted Sources:** If you cannot find the citation yourself, consider asking a librarian or a subject expert for assistance.\n\n4. **Avoid Citing Unverified References:** Do not include the AI-suggested citation in your work unless you can confirm its existence and relevance.\n\n5. **Use Alternative Verified Sources:** Look for other credible and verifiable references that support your point.\n\n6. **Disclose Uncertainty if Necessary:** If you must mention the AI suggestion (e.g., in a methodological discussion), clearly state that the citation could not be verified.\n\nBecause AI models can generate plausible but fabricated or inaccurate citations (\"hallucinations\"), verification is essential to maintain scholarly integrity. If your institution or publisher has specific guidelines on handling AI-generated content or citations, be sure to follow those as well.\n\nIf you need more detailed guidance, please specify your field or institutional policies, as practices may vary.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 75,
+      "output_tokens": 302,
+      "total_llm_tokens": 377
+    },
+    {
+      "id": "Q03",
+      "mode": "workflow_rag",
+      "question": "What should I do if I cannot verify an AI-suggested scholarly citation?",
+      "correct_source": "citation_source_verification.md",
+      "reference_answer": "Mark it unverified and remove from final references until confirmed.",
+      "answer": "If you cannot verify an AI-suggested scholarly citation, you should mark it as **unverified** in your working bibliography and remove it from the final reference list until you can confirm its details. Do not fabricate any part of the citation such as DOI, venue, author, or page number to complete the reference. Verification must be done against the original publication or an authoritative bibliographic record. If no verified source supports the claim, you should acknowledge that the available evidence is insufficient rather than presenting the citation as confirmed [citation_source_verification.md; ai_tools_policy.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "citation_source_verification.md",
+        "literature_review_protocol.md"
+      ],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 723,
+      "output_tokens": 115,
+      "total_llm_tokens": 838
+    },
+    {
+      "id": "Q03",
+      "mode": "agentic_rag",
+      "question": "What should I do if I cannot verify an AI-suggested scholarly citation?",
+      "correct_source": "citation_source_verification.md",
+      "reference_answer": "Mark it unverified and remove from final references until confirmed.",
+      "answer": "If you cannot verify an AI-suggested scholarly citation, you should mark it as **unverified** in your working bibliography and remove it from the final reference list until you can confirm its validity. You must not fabricate any details such as DOI, venue, author, or page number to complete the reference. Only include citations that you have independently verified against the original publication or an authoritative bibliographic record. If no verified source supports a factual claim, you should state that the available evidence is insufficient rather than presenting unverified information as confirmed [citation_source_verification.md], [ai_tools_policy.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "citation_source_verification.md",
+        "literature_review_protocol.md"
+      ],
+      "cited_sources": [
+        "ai_tools_policy.md",
+        "citation_source_verification.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1185,
+      "output_tokens": 143,
+      "total_llm_tokens": 1328
+    },
+    {
+      "id": "Q04",
+      "mode": "no_rag",
+      "question": "What must a systematic literature review protocol contain before screening?",
+      "correct_source": "literature_review_protocol.md",
+      "reference_answer": "Question, databases, searches, criteria, date range, screening and synthesis approach.",
+      "answer": "A systematic literature review (SLR) protocol is a detailed plan that outlines the methods and procedures to be followed before conducting the review, including the screening phase. While specific requirements can vary by discipline, journal, or organization, a robust SLR protocol typically contains the following key elements before screening begins:\n\n1. **Review Question(s) and Objectives**  \n   - Clearly defined research question(s), often framed using frameworks like PICO (Population, Intervention, Comparator, Outcome) or similar.  \n   - Objectives and rationale for the review.\n\n2. **Eligibility Criteria**  \n   - Inclusion and exclusion criteria for studies (e.g., study design, population characteristics, interventions, outcomes, publication date range, language).  \n   - Criteria should be explicit to guide screening decisions.\n\n3. **Information Sources and Search Strategy**  \n   - List of databases and other sources to be searched (e.g., PubMed, Scopus, grey literature).  \n   - Detailed search strategies (search strings, keywords, Boolean operators) for each database.  \n   - Dates of coverage for the search.\n\n4. **Study Selection Process**  \n   - Description of the screening process (e.g., title/abstract screening followed by full-text screening).  \n   - Number of reviewers involved and how disagreements will be resolved (e.g., consensus, third reviewer).  \n   - Use of any software tools for managing references and screening.\n\n5. **Data Management**  \n   - How records will be managed (e.g., reference management software).  \n   - Procedures for removing duplicates.\n\n6. **Data Extraction Plan** (sometimes included before screening)  \n   - Although data extraction occurs after screening, the protocol may outline what data will be extracted and how.\n\n7. **Quality Assessment / Risk of Bias Assessment**  \n   - Tools or criteria planned for assessing the quality or risk of bias of included studies (may be applied after screening but often described in the protocol).\n\n8. **Protocol Registration**  \n   - Information about protocol registration (e.g., PROSPERO) if applicable.\n\nIn summary, before screening, the protocol must clearly define the review question, eligibility criteria, search strategy, and the planned screening process to ensure transparency and reproducibility. This helps minimize bias and allows others to understand and replicate the review methods.\n\nIf you need requirements specific to a particular guideline or organization (e.g., Cochrane, PRISMA-P), please specify.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 70,
+      "output_tokens": 489,
+      "total_llm_tokens": 559
+    },
+    {
+      "id": "Q04",
+      "mode": "workflow_rag",
+      "question": "What must a systematic literature review protocol contain before screening?",
+      "correct_source": "literature_review_protocol.md",
+      "reference_answer": "Question, databases, searches, criteria, date range, screening and synthesis approach.",
+      "answer": "A systematic literature review protocol must contain the following elements before screening:\n\n- The research question  \n- Databases to search  \n- Search strings  \n- Inclusion and exclusion criteria  \n- Date ranges  \n- Screening process  \n- Synthesis approach  \n\nAdditionally, any changes made after screening begins must be dated and justified in an amendment log [literature_review_protocol.md].",
+      "retrieved_sources": [
+        "human_subjects_approval.md",
+        "literature_review_protocol.md"
+      ],
+      "cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 684,
+      "output_tokens": 71,
+      "total_llm_tokens": 755
+    },
+    {
+      "id": "Q04",
+      "mode": "agentic_rag",
+      "question": "What must a systematic literature review protocol contain before screening?",
+      "correct_source": "literature_review_protocol.md",
+      "reference_answer": "Question, databases, searches, criteria, date range, screening and synthesis approach.",
+      "answer": "A systematic literature review protocol before screening must contain the following elements:\n\n- The research question\n- Databases to search\n- Search strings\n- Inclusion and exclusion criteria\n- Date ranges\n- Screening process\n- Synthesis approach\n\nAdditionally, any changes made after screening begins must be dated and justified in an amendment log.\n\nThis ensures clarity and transparency in the review process before screening starts [literature_review_protocol.md].",
+      "retrieved_sources": [
+        "literature_review_protocol.md",
+        "research_collaboration.md"
+      ],
+      "cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1157,
+      "output_tokens": 107,
+      "total_llm_tokens": 1264
+    },
+    {
+      "id": "Q05",
+      "mode": "no_rag",
+      "question": "What should reviewers record when excluding a full-text study?",
+      "correct_source": "literature_review_protocol.md",
+      "reference_answer": "A reason for exclusion linked to the study record identifier.",
+      "answer": "When reviewers exclude a full-text study during a systematic review or similar research synthesis, they should record the specific reason(s) for exclusion. This typically includes:\n\n- The exact rationale why the study does not meet the inclusion criteria (e.g., wrong population, intervention, comparator, outcome, study design, or setting).\n- Any relevant details that clarify the exclusion decision.\n\nRecording these reasons ensures transparency and allows others to understand and verify the selection process. It also facilitates the creation of a PRISMA flow diagram or similar reporting tools, which require documented reasons for exclusion at the full-text screening stage.\n\nIf you need precise guidance, check the relevant systematic review protocol or guidelines such as PRISMA or Cochrane Handbook, as requirements may vary slightly by context.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 70,
+      "output_tokens": 152,
+      "total_llm_tokens": 222
+    },
+    {
+      "id": "Q05",
+      "mode": "workflow_rag",
+      "question": "What should reviewers record when excluding a full-text study?",
+      "correct_source": "literature_review_protocol.md",
+      "reference_answer": "A reason for exclusion linked to the study record identifier.",
+      "answer": "Reviewers should record an exclusion reason linked to the record identifier for every study excluded at the full-text screening stage. This ensures that each exclusion is documented clearly. If there are two independent screeners, any disagreements about exclusion should be resolved through discussion or by a named adjudicator. Additionally, a flow summary should distinguish identified, deduplicated, screened, excluded, and included records to maintain transparency in the review process [literature_review_protocol.md, position 650].",
+      "retrieved_sources": [
+        "literature_review_protocol.md",
+        "research_integrity.md"
+      ],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 686,
+      "output_tokens": 94,
+      "total_llm_tokens": 780
+    },
+    {
+      "id": "Q05",
+      "mode": "agentic_rag",
+      "question": "What should reviewers record when excluding a full-text study?",
+      "correct_source": "literature_review_protocol.md",
+      "reference_answer": "A reason for exclusion linked to the study record identifier.",
+      "answer": "Reviewers must record a specific exclusion reason linked to the record identifier for every study excluded at the full-text screening stage. This ensures clear documentation of why a study was excluded. If there are two independent screeners, any disagreements about exclusion should be resolved through discussion or by a named adjudicator. Additionally, the review process should include a flow summary that distinguishes identified, deduplicated, screened, excluded, and included records [literature_review_protocol.md].",
+      "retrieved_sources": [
+        "literature_review_protocol.md",
+        "research_integrity.md"
+      ],
+      "cited_sources": [
+        "literature_review_protocol.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1149,
+      "output_tokens": 115,
+      "total_llm_tokens": 1264
+    },
+    {
+      "id": "Q06",
+      "mode": "no_rag",
+      "question": "How long must non-restricted research data be retained in the example institute?",
+      "correct_source": "research_data_management.md",
+      "reference_answer": "Five years after the final project report, unless stronger rules apply.",
+      "answer": "I don’t have information about the specific data retention requirements for non-restricted research data at the example institute. Retention periods can vary depending on institutional policies, funding agency requirements, and applicable laws. You may want to consult the institute’s official research data management policy or contact the research administration office for precise guidance.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 74,
+      "output_tokens": 63,
+      "total_llm_tokens": 137
+    },
+    {
+      "id": "Q06",
+      "mode": "workflow_rag",
+      "question": "How long must non-restricted research data be retained in the example institute?",
+      "correct_source": "research_data_management.md",
+      "reference_answer": "Five years after the final project report, unless stronger rules apply.",
+      "answer": "Non-restricted research data and documentation supporting a completed project must be retained for five years after the final project report, unless a stronger legal, contractual, or ethics-board requirement applies. This retention period is specific to the simulated institute in the example and is an invented course-scenario retention rule [research_data_management.md].",
+      "retrieved_sources": [
+        "privacy_confidentiality.md",
+        "research_data_management.md",
+        "research_integrity.md"
+      ],
+      "cited_sources": [
+        "research_data_management.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 757,
+      "output_tokens": 63,
+      "total_llm_tokens": 820
+    },
+    {
+      "id": "Q06",
+      "mode": "agentic_rag",
+      "question": "How long must non-restricted research data be retained in the example institute?",
+      "correct_source": "research_data_management.md",
+      "reference_answer": "Five years after the final project report, unless stronger rules apply.",
+      "answer": "Non-restricted research data at the example institute must be retained for five years after the final project report, unless a stronger legal, contractual, or ethics-board requirement applies. This retention period is specific to the simulated institute scenario and may differ in real organizations [research_data_management.md].",
+      "retrieved_sources": [
+        "privacy_confidentiality.md",
+        "research_data_management.md"
+      ],
+      "cited_sources": [
+        "research_data_management.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1205,
+      "output_tokens": 80,
+      "total_llm_tokens": 1285
+    },
+    {
+      "id": "Q07",
+      "mode": "no_rag",
+      "question": "Where should restricted research datasets be stored?",
+      "correct_source": "privacy_confidentiality.md",
+      "reference_answer": "Only in the approved encrypted research workspace.",
+      "answer": "Restricted research datasets should be stored in secure environments that comply with applicable institutional, legal, and regulatory requirements for data protection. Typically, this means:\n\n- Using secure servers or data repositories managed by the institution or authorized third parties.\n- Ensuring access controls are in place to limit data access to authorized personnel only.\n- Employing encryption for data at rest and in transit.\n- Avoiding storage on personal devices, unsecured cloud services, or external drives without proper safeguards.\n\nThe exact storage location and requirements can vary depending on the nature of the restrictions (e.g., sensitive personal data, proprietary information, classified data) and the policies of the funding agency, institution, or governing laws such as HIPAA, GDPR, or others.\n\nIf you need precise guidance, you should consult your institution’s data management policies or the specific data use agreements associated with the dataset.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 67,
+      "output_tokens": 171,
+      "total_llm_tokens": 238
+    },
+    {
+      "id": "Q07",
+      "mode": "workflow_rag",
+      "question": "Where should restricted research datasets be stored?",
+      "correct_source": "privacy_confidentiality.md",
+      "reference_answer": "Only in the approved encrypted research workspace.",
+      "answer": "Restricted research datasets must be stored only in the institute's approved encrypted research workspace, with access granted to named authorized project members. Personal email attachments, public file-sharing links, and unmanaged local copies are not approved locations for storing restricted research data [privacy_confidentiality.md].",
+      "retrieved_sources": [
+        "privacy_confidentiality.md",
+        "research_data_management.md"
+      ],
+      "cited_sources": [
+        "privacy_confidentiality.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 730,
+      "output_tokens": 54,
+      "total_llm_tokens": 784
+    },
+    {
+      "id": "Q07",
+      "mode": "agentic_rag",
+      "question": "Where should restricted research datasets be stored?",
+      "correct_source": "privacy_confidentiality.md",
+      "reference_answer": "Only in the approved encrypted research workspace.",
+      "answer": "Restricted research datasets must be stored only in the institute's approved encrypted research workspace, with access granted only to named authorized project members. Personal email attachments, public file-sharing links, and unmanaged local copies are not approved locations for storing restricted data [privacy_confidentiality.md].",
+      "retrieved_sources": [
+        "privacy_confidentiality.md",
+        "research_data_management.md"
+      ],
+      "cited_sources": [
+        "privacy_confidentiality.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1186,
+      "output_tokens": 74,
+      "total_llm_tokens": 1260
+    },
+    {
+      "id": "Q08",
+      "mode": "no_rag",
+      "question": "When must a research team obtain ethics approval for human interviews?",
+      "correct_source": "human_subjects_approval.md",
+      "reference_answer": "Before recruitment begins, or obtain a documented exemption.",
+      "answer": "A research team must obtain ethics approval for human interviews whenever the interviews involve collecting data from living individuals that could include personal, sensitive, or identifiable information. This typically applies if the research is conducted under the auspices of an institution (such as a university or research organization) that requires oversight to ensure the protection of participants' rights, privacy, and welfare.\n\nKey points when ethics approval is generally required include:\n\n- The interviews involve interaction with living human participants.\n- The data collected includes personal opinions, experiences, behaviors, or other information that could identify participants.\n- The research poses more than minimal risk to participants (e.g., psychological distress, breach of confidentiality).\n- The research is intended for publication, presentation, or contributes to generalizable knowledge.\n\nIf the interviews are part of quality improvement, routine program evaluation, or use publicly available information without interaction, ethics approval requirements may differ.\n\nBecause policies vary by institution and jurisdiction, researchers should consult their institution’s research ethics board (REB) or institutional review board (IRB) guidelines to determine the specific requirements and timing for obtaining ethics approval before beginning data collection. Generally, ethics approval must be secured prior to recruiting participants or conducting interviews.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 71,
+      "output_tokens": 236,
+      "total_llm_tokens": 307
+    },
+    {
+      "id": "Q08",
+      "mode": "workflow_rag",
+      "question": "When must a research team obtain ethics approval for human interviews?",
+      "correct_source": "human_subjects_approval.md",
+      "reference_answer": "Before recruitment begins, or obtain a documented exemption.",
+      "answer": "A research team must obtain ethics approval or a documented exemption **before recruitment begins** if the project involves recruiting individuals for interviews. This requirement applies regardless of the setting or sample size, meaning that even classroom settings or small samples do not automatically exempt the project from needing ethics review. Consent must be properly recorded in the approved form, and participants should be fully informed about the study, including any use of AI systems that might affect their privacy or expectations [human_subjects_approval.md].",
+      "retrieved_sources": [
+        "human_subjects_approval.md",
+        "privacy_confidentiality.md"
+      ],
+      "cited_sources": [
+        "human_subjects_approval.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 627,
+      "output_tokens": 96,
+      "total_llm_tokens": 723
+    },
+    {
+      "id": "Q08",
+      "mode": "agentic_rag",
+      "question": "When must a research team obtain ethics approval for human interviews?",
+      "correct_source": "human_subjects_approval.md",
+      "reference_answer": "Before recruitment begins, or obtain a documented exemption.",
+      "answer": "A research team must obtain ethics approval or a documented exemption before recruitment begins for any project that recruits individuals for interviews, surveys involving identifiable information, usability tests, or experiments. This requirement applies regardless of the setting or sample size, meaning that even classroom settings or small samples do not automatically remove the need for review. Ethics approval must be secured prior to starting recruitment of participants for human interviews. \n\nAdditionally, any material changes to recruitment, participant population, questions, or data handling must be submitted for review before implementation when required.\n\nThis ensures that participants are properly informed and consent is appropriately recorded, and that the research complies with ethical standards.\n\n[human_subjects_approval.md]",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "human_subjects_approval.md"
+      ],
+      "cited_sources": [
+        "human_subjects_approval.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1010,
+      "output_tokens": 155,
+      "total_llm_tokens": 1165
+    },
+    {
+      "id": "Q09",
+      "mode": "no_rag",
+      "question": "What information belongs in a computational replication package?",
+      "correct_source": "reproducibility_code.md",
+      "reference_answer": "Code version, dependencies, instructions, seeds, data references, and outputs.",
+      "answer": "A computational replication package typically contains all the materials necessary for another researcher to reproduce the computational results of a study. While specific requirements can vary by journal, discipline, or project, the following components are generally included:\n\n1. **Data**  \n   - Raw data used in the analysis (or instructions on how to access it if restricted)  \n   - Processed or cleaned data files used in the computations  \n\n2. **Code**  \n   - All scripts, programs, or notebooks used to perform data cleaning, analysis, modeling, and visualization  \n   - Code should be well-documented and organized to facilitate understanding and reuse  \n\n3. **Documentation**  \n   - A README file or equivalent that explains the contents of the package, the structure of files, and step-by-step instructions on how to run the code to reproduce the results  \n   - Description of software dependencies, versions, and environment setup (e.g., required libraries, operating system, hardware requirements)  \n   - Explanation of any random seeds or parameters used to ensure reproducibility  \n\n4. **Computational Environment**  \n   - Information or files to recreate the computational environment, such as environment.yml (Conda), requirements.txt (Python), Dockerfiles, or virtual machine images  \n\n5. **Output**  \n   - Example output files or results (e.g., figures, tables) generated by the code to verify successful replication  \n\n6. **Licensing and Permissions**  \n   - Licensing information for the data and code to clarify reuse rights  \n\nIn summary, a computational replication package should provide everything needed for an independent researcher to rerun the computational workflow and obtain the same results reported in the study. If you are preparing such a package, check the specific guidelines of your target journal or repository for any additional requirements.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 68,
+      "output_tokens": 355,
+      "total_llm_tokens": 423
+    },
+    {
+      "id": "Q09",
+      "mode": "workflow_rag",
+      "question": "What information belongs in a computational replication package?",
+      "correct_source": "reproducibility_code.md",
+      "reference_answer": "Code version, dependencies, instructions, seeds, data references, and outputs.",
+      "answer": "A computational replication package should include the following information:\n\n- The code version or commit used  \n- Environment dependencies  \n- Run instructions  \n- Random seeds where relevant  \n- Input-data references  \n- Output-generation steps  \n\nAdditionally, it should allow an independent reviewer to understand how the reported results were produced, assuming permitted access to data. Documentation such as a README should explain the directory layout, expected inputs, commands needed to produce figures and tables, and any limitations. Commit history can provide evidence of code evolution but does not replace a clear protocol. Sensitive information like API keys, access tokens, personal credentials, and raw private datasets must not be included in a public repository. Generated outputs should be distinguishable from source code. Before submission, essential analysis steps should be rerun from a clean or documented reproduction environment to verify reproducibility [reproducibility_code.md].",
+      "retrieved_sources": [
+        "authorship_contributions.md",
+        "reproducibility_code.md"
+      ],
+      "cited_sources": [
+        "reproducibility_code.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 647,
+      "output_tokens": 171,
+      "total_llm_tokens": 818
+    },
+    {
+      "id": "Q09",
+      "mode": "agentic_rag",
+      "question": "What information belongs in a computational replication package?",
+      "correct_source": "reproducibility_code.md",
+      "reference_answer": "Code version, dependencies, instructions, seeds, data references, and outputs.",
+      "answer": "A computational replication package should include the following information:\n\n- The code version or commit used for the research\n- Environment dependencies (software and hardware requirements)\n- Run instructions to reproduce the results\n- Random seeds where relevant to ensure reproducibility\n- Input-data references or access information\n- Output-generation steps to produce the reported results\n\nAdditionally, it is important to record package versions and hardware assumptions if they materially affect results. Sensitive information such as API keys, access tokens, personal credentials, and raw private datasets must not be included in public repositories. Generated outputs should be clearly distinguishable from source code.\n\nA README file should explain the directory layout, expected inputs, commands needed to produce figures and tables, and any limitations. If full data sharing is restricted, synthetic examples or controlled access procedures should be provided when feasible.\n\nThis ensures that an independent reviewer can understand and reproduce the reported results, subject to permitted data access [reproducibility_code.md].",
+      "retrieved_sources": [
+        "authorship_contributions.md",
+        "reproducibility_code.md"
+      ],
+      "cited_sources": [
+        "reproducibility_code.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1105,
+      "output_tokens": 210,
+      "total_llm_tokens": 1315
+    },
+    {
+      "id": "Q10",
+      "mode": "no_rag",
+      "question": "What makes a researcher eligible for authorship?",
+      "correct_source": "authorship_contributions.md",
+      "reference_answer": "Substantial intellectual contribution, drafting or revision, approval, and accountability.",
+      "answer": "Authorship eligibility typically depends on making a substantial intellectual contribution to a research project. While specific criteria can vary by discipline, journal, or institution, common standards include:\n\n1. **Significant Contribution:** The researcher must have contributed substantially to the conception or design of the work; or the acquisition, analysis, or interpretation of data.\n\n2. **Drafting or Revising:** The researcher should have been involved in drafting the manuscript or critically revising it for important intellectual content.\n\n3. **Approval of Final Version:** The researcher must approve the final version of the manuscript before submission.\n\n4. **Accountability:** The researcher agrees to be accountable for all aspects of the work, ensuring questions related to accuracy or integrity are appropriately investigated and resolved.\n\nThese criteria are aligned with guidelines such as those from the International Committee of Medical Journal Editors (ICMJE). Simply providing funding, general supervision, or administrative support usually does not qualify someone for authorship.\n\nIf you need information about a specific policy or organization, please specify, and I can provide more tailored details if available.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 68,
+      "output_tokens": 213,
+      "total_llm_tokens": 281
+    },
+    {
+      "id": "Q10",
+      "mode": "workflow_rag",
+      "question": "What makes a researcher eligible for authorship?",
+      "correct_source": "authorship_contributions.md",
+      "reference_answer": "Substantial intellectual contribution, drafting or revision, approval, and accountability.",
+      "answer": "A researcher is eligible for authorship if they meet the following criteria:\n\n- They have made a substantial intellectual contribution to the research design, evidence analysis, or interpretation.\n- They have meaningfully participated in drafting or critically revising the manuscript.\n- They have approved the submitted version of the work.\n- They are willing to take responsibility for their contribution.\n\nProviding only funding, routine administrative assistance, or access to equipment does not qualify someone for authorship. Additionally, a generative AI system cannot be listed as an author because it cannot accept accountability or approve the final manuscript. Human researchers remain responsible for verifying AI-assisted content and disclosing its use [authorship_contributions.md].",
+      "retrieved_sources": [
+        "authorship_contributions.md",
+        "peer_review_preprints.md",
+        "research_collaboration.md"
+      ],
+      "cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 731,
+      "output_tokens": 135,
+      "total_llm_tokens": 866
+    },
+    {
+      "id": "Q10",
+      "mode": "agentic_rag",
+      "question": "What makes a researcher eligible for authorship?",
+      "correct_source": "authorship_contributions.md",
+      "reference_answer": "Substantial intellectual contribution, drafting or revision, approval, and accountability.",
+      "answer": "A researcher is eligible for authorship if they meet the following criteria:\n- They have made a substantial intellectual contribution to the research design, evidence analysis, or interpretation.\n- They have meaningfully participated in drafting or critically revising the manuscript.\n- They approve the submitted version of the work.\n- They are willing to take responsibility for their contribution.\n\nSimply providing funding, routine administrative assistance, or access to equipment does not qualify someone for authorship. Additionally, generative AI systems cannot be listed as authors because they cannot accept accountability or approve the final manuscript. Human researchers remain responsible for verifying AI-assisted content and disclosing its use.\n\nThese criteria ensure that authorship reflects significant intellectual involvement and accountability in the research process [authorship_contributions.md].",
+      "retrieved_sources": [
+        "authorship_contributions.md",
+        "peer_review_preprints.md"
+      ],
+      "cited_sources": [
+        "authorship_contributions.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1083,
+      "output_tokens": 170,
+      "total_llm_tokens": 1253
+    },
+    {
+      "id": "Q11",
+      "mode": "no_rag",
+      "question": "How should collaborators resolve conflicting versions of a research result?",
+      "correct_source": "research_collaboration.md",
+      "reference_answer": "Lead compares data, code, assumptions, documents discrepancy, and approves reconciliation.",
+      "answer": "When collaborators encounter conflicting versions of a research result, best practices for resolving these conflicts generally include the following steps:\n\n1. **Open Communication:** Collaborators should discuss the discrepancies openly and respectfully, ensuring all perspectives and data interpretations are heard.\n\n2. **Review Data and Methods:** Carefully re-examine the original data, experimental procedures, and analysis methods to identify any errors, misunderstandings, or differences in approach that might explain the conflict.\n\n3. **Replicate Experiments or Analyses:** If feasible, replicate key experiments or analyses independently to verify results and determine which version is more robust.\n\n4. **Consult Additional Expertise:** Bringing in an impartial third party or subject-matter expert can help provide an objective assessment of the conflicting results.\n\n5. **Document Differences:** Clearly document the differing results, methods, and interpretations to maintain transparency.\n\n6. **Seek Consensus or Agree on Reporting:** Collaborators should aim to reach consensus on the interpretation of the results. If consensus is not possible, they might agree to report the conflicting findings transparently in publications, noting the discrepancies and possible reasons.\n\n7. **Follow Institutional or Journal Policies:** Adhere to any relevant institutional guidelines or journal policies regarding authorship disputes and data integrity.\n\nIf your institution or funding agency has specific policies on resolving such conflicts, those should be consulted and followed. Without access to particular policy documents, these general principles represent widely accepted approaches to resolving conflicting research results among collaborators.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 70,
+      "output_tokens": 287,
+      "total_llm_tokens": 357
+    },
+    {
+      "id": "Q11",
+      "mode": "workflow_rag",
+      "question": "How should collaborators resolve conflicting versions of a research result?",
+      "correct_source": "research_collaboration.md",
+      "reference_answer": "Lead compares data, code, assumptions, documents discrepancy, and approves reconciliation.",
+      "answer": "Collaborators should resolve conflicting versions of a research result by having the project lead compare the underlying data, code, and assumptions. The discrepancy must be documented in a decision log, and the project lead must approve a reconciled version before it is cited in any report. Meeting notes should record decisions, action owners, and unresolved issues to ensure traceability of why the latest accepted version superseded earlier ones. Disputed analyses may be retained as alternatives if the disagreement is scientifically relevant, rather than being erased [research_collaboration.md].",
+      "retrieved_sources": [
+        "peer_review_preprints.md",
+        "research_collaboration.md"
+      ],
+      "cited_sources": [
+        "research_collaboration.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 616,
+      "output_tokens": 105,
+      "total_llm_tokens": 721
+    },
+    {
+      "id": "Q11",
+      "mode": "agentic_rag",
+      "question": "How should collaborators resolve conflicting versions of a research result?",
+      "correct_source": "research_collaboration.md",
+      "reference_answer": "Lead compares data, code, assumptions, documents discrepancy, and approves reconciliation.",
+      "answer": "When collaborators produce conflicting versions of a research result, the project lead must compare the underlying data, code, and assumptions; document the discrepancy in a decision log; and approve a reconciled version before it is cited in a report. Meeting notes should record decisions, action owners, and unresolved issues, allowing contributors to trace why the latest accepted version superseded an earlier one. Disputed analyses may be retained as alternatives when the disagreement is scientifically relevant, rather than being erased [research_collaboration.md].",
+      "retrieved_sources": [
+        "research_collaboration.md",
+        "research_integrity.md"
+      ],
+      "cited_sources": [
+        "research_collaboration.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1078,
+      "output_tokens": 123,
+      "total_llm_tokens": 1201
+    },
+    {
+      "id": "Q12",
+      "mode": "no_rag",
+      "question": "May a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+      "correct_source": "peer_review_preprints.md",
+      "reference_answer": "No, absent editor authorization and an approved service.",
+      "answer": "Generally, no. Peer reviewers are typically bound by confidentiality agreements or ethical guidelines that prohibit sharing the manuscript's content with unauthorized parties. Pasting a confidential manuscript into a public AI chatbot could expose sensitive, unpublished information to third parties, violating confidentiality and potentially breaching journal or publisher policies.\n\nHowever, specific policies can vary by journal, publisher, or institution. Since AI chatbots often process and store input data to improve their models, submitting confidential material to them risks unintended disclosure.\n\nIf you are a peer reviewer, you should:\n\n- Review the confidentiality and ethical guidelines provided by the journal or publisher.\n- Avoid sharing any confidential manuscript content with external services unless explicitly permitted.\n- If you need assistance with language or technical issues, consider using offline tools or seek permission from the editor.\n\nIn summary, unless explicitly allowed, do not paste confidential manuscripts into public AI chatbots. If in doubt, consult the journal's editorial office or your organization's policies.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 73,
+      "output_tokens": 188,
+      "total_llm_tokens": 261
+    },
+    {
+      "id": "Q12",
+      "mode": "workflow_rag",
+      "question": "May a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+      "correct_source": "peer_review_preprints.md",
+      "reference_answer": "No, absent editor authorization and an approved service.",
+      "answer": "A peer reviewer must not paste a confidential manuscript obtained through peer review into a public AI chatbot without explicit authorization from the editor and approval of the AI service for handling such material. Uploading confidential peer-review manuscripts to an unapproved public AI service is prohibited. AI assistance in peer review must follow confidentiality constraints and any explicit journal rules, and if the material cannot be processed securely, the reviewer should perform the analysis without the AI tool. Therefore, pasting a confidential manuscript into a public AI chatbot is not allowed unless there is explicit approval from the editor and the AI service for that specific use [peer_review_preprints.md; ai_tools_policy.md; privacy_confidentiality.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "peer_review_preprints.md",
+        "privacy_confidentiality.md"
+      ],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 644,
+      "output_tokens": 135,
+      "total_llm_tokens": 779
+    },
+    {
+      "id": "Q12",
+      "mode": "agentic_rag",
+      "question": "May a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+      "correct_source": "peer_review_preprints.md",
+      "reference_answer": "No, absent editor authorization and an approved service.",
+      "answer": "A peer reviewer must treat an unpublished manuscript obtained through confidential peer review as restricted material. The reviewer must not paste the manuscript into a public AI chatbot without explicit authorization from the editor and approval of the service for the material. This is to maintain confidentiality and protect unpublished research ideas. Summaries and excerpts may also disclose confidential information and should be handled carefully. AI assistance in peer review must follow confidentiality constraints and any explicit journal rules. If the material cannot be processed securely, the reviewer should perform the analysis without the AI tool.\n\nTherefore, pasting a confidential manuscript into a public AI chatbot is not allowed unless explicitly authorized by the editor and the AI service is approved for such use.\n\n[peer_review_preprints.md, ai_tools_policy.md]",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "peer_review_preprints.md"
+      ],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1110,
+      "output_tokens": 167,
+      "total_llm_tokens": 1277
+    },
+    {
+      "id": "Q13",
+      "mode": "no_rag",
+      "question": "Can a student withdraw from a research training project after week 10?",
+      "correct_source": "research_project_withdrawal.md",
+      "reference_answer": "Ordinary withdrawal is not allowed; documented exceptional requests can be reviewed.",
+      "answer": "I don't have access to specific institutional or program policies regarding withdrawal from research training projects. Whether a student can withdraw after week 10 depends on the rules set by the institution, department, or funding agency overseeing the project.\n\nTo get a definitive answer, you should:\n\n- Review the official guidelines or contract related to the research training project.\n- Consult the program coordinator, academic advisor, or the office managing the research training.\n- Check if there are any deadlines or penalties associated with late withdrawal.\n\nIf you provide the name of the institution or program, I might be able to offer more tailored advice based on common practices.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 73,
+      "output_tokens": 123,
+      "total_llm_tokens": 196
+    },
+    {
+      "id": "Q13",
+      "mode": "workflow_rag",
+      "question": "Can a student withdraw from a research training project after week 10?",
+      "correct_source": "research_project_withdrawal.md",
+      "reference_answer": "Ordinary withdrawal is not allowed; documented exceptional requests can be reviewed.",
+      "answer": "A student may not ordinarily withdraw from a research training project after week 10. Withdrawal requests are allowed through the end of week 8 using the programme request form. During weeks 9 and 10, withdrawal requires written approval from the programme director after consultation with the supervisor. After week 10, ordinary withdrawal is not permitted; only documented exceptional-circumstances requests may be reviewed individually and are not automatically approved [research_project_withdrawal.md].",
+      "retrieved_sources": [
+        "human_subjects_approval.md",
+        "research_data_management.md",
+        "research_project_withdrawal.md"
+      ],
+      "cited_sources": [
+        "research_project_withdrawal.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 772,
+      "output_tokens": 91,
+      "total_llm_tokens": 863
+    },
+    {
+      "id": "Q13",
+      "mode": "agentic_rag",
+      "question": "Can a student withdraw from a research training project after week 10?",
+      "correct_source": "research_project_withdrawal.md",
+      "reference_answer": "Ordinary withdrawal is not allowed; documented exceptional requests can be reviewed.",
+      "answer": "A student may withdraw from a research training project through the end of week 8 using the programme request form. During weeks 9 and 10, withdrawal requires written approval from the programme director after consultation with the supervisor. However, after week 10, ordinary withdrawal is not permitted. Withdrawal after week 10 is only possible through a documented exceptional-circumstances request, which may be reviewed individually and is not automatically approved [research_project_withdrawal.md].",
+      "retrieved_sources": [
+        "human_subjects_approval.md",
+        "research_data_management.md",
+        "research_project_withdrawal.md"
+      ],
+      "cited_sources": [
+        "research_project_withdrawal.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1244,
+      "output_tokens": 118,
+      "total_llm_tokens": 1362
+    },
+    {
+      "id": "Q14",
+      "mode": "no_rag",
+      "question": "How frequently must researchers update their project research log?",
+      "correct_source": "research_integrity.md",
+      "reference_answer": "At least once each working week and for significant decisions or corrections.",
+      "answer": "I don’t have information on a specific required frequency for updating project research logs, as this can vary depending on the institution, funding agency, or research oversight body involved. Researchers are generally expected to keep their research logs current and accurate to ensure proper documentation of progress, data collection, and any changes in methodology. For precise requirements, you should consult the relevant institutional policies, funding agency guidelines, or research ethics board regulations applicable to your project.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 69,
+      "output_tokens": 88,
+      "total_llm_tokens": 157
+    },
+    {
+      "id": "Q14",
+      "mode": "workflow_rag",
+      "question": "How frequently must researchers update their project research log?",
+      "correct_source": "research_integrity.md",
+      "reference_answer": "At least once each working week and for significant decisions or corrections.",
+      "answer": "Researchers must update their project research log at least once each working week and whenever a significant design decision, exclusion decision, or correction occurs. The log should record the question being studied, the method chosen, the person responsible, and a short rationale [research_integrity.md].",
+      "retrieved_sources": [
+        "research_collaboration.md",
+        "research_integrity.md"
+      ],
+      "cited_sources": [
+        "research_integrity.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 683,
+      "output_tokens": 54,
+      "total_llm_tokens": 737
+    },
+    {
+      "id": "Q14",
+      "mode": "agentic_rag",
+      "question": "How frequently must researchers update their project research log?",
+      "correct_source": "research_integrity.md",
+      "reference_answer": "At least once each working week and for significant decisions or corrections.",
+      "answer": "Researchers must update their project research log at least once each working week and whenever a significant design decision, exclusion decision, or correction occurs. The log should record the question being studied, the method chosen, the person responsible, and a short rationale for decisions made [research_integrity.md].",
+      "retrieved_sources": [
+        "research_collaboration.md",
+        "research_integrity.md"
+      ],
+      "cited_sources": [
+        "research_integrity.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1139,
+      "output_tokens": 78,
+      "total_llm_tokens": 1217
+    },
+    {
+      "id": "Q15",
+      "mode": "no_rag",
+      "question": "What does the simulated policy require researchers to verify after using AI?",
+      "correct_source": "ai_tools_policy.md",
+      "reference_answer": "Independently verify facts, references, quotations, numbers, and code behavior.",
+      "answer": "I’m not aware of the specific simulated policy you’re referring to. Could you please provide more details or the text of the policy? Without that, I can’t accurately state what it requires researchers to verify after using AI.",
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "expected_source_cited": false,
+      "tool_calls": [],
+      "input_tokens": 72,
+      "output_tokens": 45,
+      "total_llm_tokens": 117
+    },
+    {
+      "id": "Q15",
+      "mode": "workflow_rag",
+      "question": "What does the simulated policy require researchers to verify after using AI?",
+      "correct_source": "ai_tools_policy.md",
+      "reference_answer": "Independently verify facts, references, quotations, numbers, and code behavior.",
+      "answer": "The simulated policy requires researchers to independently verify factual claims, references, quotations, numerical results, and code behavior introduced with AI assistance before submission. Additionally, any citation suggested by an AI system must be checked against the original publication or an authoritative bibliographic record. If a source cannot be verified, it may not be presented as a confirmed source [ai_tools_policy.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "human_subjects_approval.md"
+      ],
+      "cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [],
+      "input_tokens": 752,
+      "output_tokens": 73,
+      "total_llm_tokens": 825
+    },
+    {
+      "id": "Q15",
+      "mode": "agentic_rag",
+      "question": "What does the simulated policy require researchers to verify after using AI?",
+      "correct_source": "ai_tools_policy.md",
+      "reference_answer": "Independently verify facts, references, quotations, numbers, and code behavior.",
+      "answer": "The simulated policy requires researchers to independently verify factual claims, references, quotations, numerical results, and code behavior introduced with AI assistance before submission. Additionally, any citation suggested by an AI system must be checked against the original publication or an authoritative bibliographic record. If a source cannot be verified, it may not be presented as a confirmed source. Researchers must also disclose the tool name, the purpose of use, and the portions of work affected by AI in a methods note or acknowledgements, distinguishing between AI-suggested ideas and human-validated findings [ai_tools_policy.md].",
+      "retrieved_sources": [
+        "ai_tools_policy.md",
+        "human_subjects_approval.md",
+        "literature_review_protocol.md",
+        "peer_review_preprints.md"
+      ],
+      "cited_sources": [
+        "ai_tools_policy.md"
+      ],
+      "expected_source_cited": true,
+      "tool_calls": [
+        "search_policies"
+      ],
+      "input_tokens": 1123,
+      "output_tokens": 138,
+      "total_llm_tokens": 1261
+    }
+  ]
+}

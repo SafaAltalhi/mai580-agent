@@ -312,3 +312,200 @@ profiles were accessible across threads, remained isolated
 between the two tested users, and could be corrected
 and deleted. All 29 automated tests passed, preserving
 the functionality developed in Stages 1–6.
+
+
+---
+
+## Stage 8: Retrieval-Augmented Generation (RAG)
+
+### Objective
+
+Extend the AI Research Assistant with document-grounded
+question answering, source citations, and two retrieval
+architectures: Workflow RAG and Agentic RAG.
+
+### Implementation
+
+Stage 8 introduces a corpus of 12 synthetic research-policy
+documents in Markdown format. These documents are educational
+simulations, not official university regulations.
+
+The documents are divided into overlapping chunks and indexed
+using OpenAIEmbeddings and InMemoryVectorStore.
+
+Two RAG architectures were implemented:
+
+- Workflow RAG: retrieve relevant passages before generating
+  an evidence-based answer.
+- Agentic RAG: allow the agent to decide when to invoke
+  the search_policies retrieval tool.
+
+The integrated graph routes policy-related questions through
+Workflow RAG while preserving the existing research agent,
+research tools, and long-term user memory.
+
+The search_policies tool was also added to the main TOOLS
+collection, bringing the total to six research tools.
+
+### Experiment A: Retrieval Hit@4 and Chunk Size
+
+A labeled evaluation set of 15 policy questions was created.
+Each question included an expected source document and a
+reference answer.
+
+Retrieval was evaluated using three character-based chunk
+sizes, with an overlap of 150 characters and top_k=4.
+
+| Chunk Size | Total Chunks |  Hits | Hit@4 |
+| ---------- | -----------: | ----: | ----: |
+| 400        |           78 | 15/15 |  100% |
+| 800        |           36 | 15/15 |  100% |
+| 1600       |           19 | 15/15 |  100% |
+
+All three configurations achieved the same retrieval hit
+rate. Therefore, the experiment did not establish a superior
+chunk size in terms of Hit@4.
+
+The 800-character configuration was retained as a practical
+middle option for subsequent experiments.
+
+Evidence: eval/stage08_retrieval_results.json.
+
+### Experiment B: No RAG vs Workflow RAG vs Agentic RAG
+
+The same 15 questions were evaluated under three approaches,
+resulting in 45 model responses.
+
+| Metric                            | No RAG | Workflow RAG | Agentic RAG |
+| --------------------------------- | -----: | -----------: | ----------: |
+| Questions                         |     15 |           15 |          15 |
+| Input tokens                      |  1,068 |       10,542 |      17,149 |
+| Output tokens                     |  3,168 |        1,431 |       1,950 |
+| Total LLM tokens                  |  4,236 |       11,973 |      19,099 |
+| Expected source cited (corrected) |   0/15 |        15/15 |       15/15 |
+| Reference answers complete        |   3/15 |        15/15 |       15/15 |
+
+Both RAG approaches achieved complete reference-answer
+alignment across the 15 questions in the manual review.
+
+Workflow RAG required 11,973 LLM tokens, whereas Agentic
+RAG required 19,099 tokens. Agentic RAG therefore consumed
+7,126 additional tokens, approximately 59.5% more than
+Workflow RAG.
+
+These token totals exclude embedding usage.
+
+Evidence: eval/stage08_model_comparison.json.
+
+### Groundedness and Citation Evaluation
+
+A manual evaluation examined the 45 saved responses against
+the reference answers and the original policy documents.
+
+Both RAG approaches achieved 15/15 in manual source-document
+groundedness and source-level citation correctness.
+
+The original citation parser detected the expected source
+in only 12 Workflow RAG answers and 14 Agentic RAG answers.
+An offline audit identified four false negatives caused by
+multi-source citations and source-position annotations.
+
+After correcting citation extraction, both RAG approaches
+mentioned the expected source in all 15 responses.
+
+These findings concern source-level support. The evaluation
+did not verify every individual claim against the exact
+retrieved chunk shown to the model.
+
+The No RAG baseline produced three complete, eight partial,
+and four missing reference-specific answers. Some missing
+answers were appropriate abstentions because the simulated
+institutional policy was unavailable without retrieval.
+
+Evidence:
+
+- eval/stage08_citation_audit.json
+- eval/stage08_manual_evaluation.json
+- notes/stage08_evaluation_summary.md
+
+### Automated Testing
+
+Five Stage 8 automated tests verified policy routing,
+evidence delivery, abstention when retrieval is empty,
+and availability of the search_policies tool.
+
+The complete regression test suite passed:
+
+**34 tests passed, 0 failures.**
+
+All previous stages remained compatible.
+
+### Reflection 1: When is Workflow RAG better than Agentic RAG?
+
+Workflow RAG is preferable when the task is predictable and
+a single retrieval step is sufficient to answer the question.
+Its fixed retrieve-then-answer sequence reduces unnecessary
+decision-making and model calls. In our 15-question evaluation,
+Workflow RAG achieved the same reference-answer alignment
+and source-level evaluation results as Agentic RAG while
+using 59.5% fewer LLM tokens. Agentic RAG may be more useful
+for complex tasks requiring adaptive or repeated retrieval,
+which this experiment did not directly evaluate.
+
+### Reflection 2: How did chunk size change the hit rate?
+
+Changing the chunk size from 400 to 800 and 1600 characters
+did not change the retrieval Hit@4 in our experiment.
+All three configurations correctly retrieved the expected
+document for every evaluation question. However, smaller
+chunks produced more indexed passages: 78 chunks at size
+400 compared with 19 at size 1600. Additional experiments
+with more difficult questions are needed to determine how
+chunk size affects answer quality and total retrieval cost.
+
+### Reflection 3: What should the agent do when retrieval
+
+returns nothing relevant?
+
+The agent should explicitly state that the available
+documents do not provide sufficient evidence to answer
+the question. It must not invent institutional rules,
+supporting claims, or source citations. When appropriate,
+the system may reformulate the retrieval query or request
+clarification, but it should still abstain if reliable
+supporting evidence cannot be found. This behavior is
+important for maintaining trustworthy research assistance.
+
+### Limitations
+
+The corpus consists of only 12 synthetic policy documents,
+so the results do not establish real-world generalization.
+
+The evaluation questions are closely aligned with those
+documents, and all chunk sizes achieved perfect retrieval
+on this relatively small dataset.
+
+The evaluation measured LLM token usage but did not include
+embedding costs, latency, or infrastructure costs.
+
+The manual groundedness review used the complete cited
+policy documents rather than the exact retrieved passages,
+which were not saved for every response.
+
+Future evaluation should include more challenging questions,
+negative controls, exact retrieved passage logging, and
+claim-level citation verification.
+
+### Stage 8 Conclusion
+
+Stage 8 successfully integrated document retrieval, grounded
+answer generation, and agent-controlled retrieval into the
+AI Research Assistant.
+
+The experiments demonstrated 100% Hit@4 across three chunk
+sizes and complete reference-answer alignment for both
+RAG approaches on the synthetic evaluation set.
+
+Workflow RAG was more token-efficient for these direct
+policy questions. The complete project suite passed all
+34 automated tests, preserving Stages 1–7.

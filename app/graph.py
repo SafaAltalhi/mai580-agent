@@ -8,6 +8,10 @@ from app.tools import TOOLS
 from langgraph.store.memory import InMemoryStore
 from app.state import Context
 from app.nodes import agent_stage7, load_profile, remember
+from langchain_core.messages import AIMessage, HumanMessage
+
+from app.rag_router import route_stage8
+from app.rag_workflow import build_stage8_workflow_graph
 
 from app.nodes import (
     call_model,
@@ -272,7 +276,110 @@ def build_stage7_graph(checkpointer=None, store=None):
         store=memory_store,
     )
 
+# Stage 8: Integrated RAG Research Assistant
+
+
+def stage8_policy_rag(state: State) -> dict:
+    """Answer policy questions using the grounded RAG workflow."""
+
+    question = next(
+        (
+            message.content
+            for message in reversed(state.get("messages", []))
+            if isinstance(message, HumanMessage)
+            and isinstance(message.content, str)
+        ),
+        "",
+    )
+
+    if not question:
+        return {
+            "messages": [
+                AIMessage(
+                    content="Please provide a research-policy question."
+                )
+            ]
+        }
+
+    rag_graph = build_stage8_workflow_graph()
+
+    result = rag_graph.invoke(
+        {"question": question}
+    )
+
+    return {
+        "messages": [
+            AIMessage(content=result["answer"])
+        ]
+    }
+
+
+def build_stage8_graph(checkpointer=None, store=None):
+    """Build the Stage 8 agent with policy routing and RAG."""
+
+    builder = StateGraph(
+        State,
+        context_schema=Context,
+    )
+
+    # Preserve Stage 7 long-term memory.
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("remember", remember)
+
+    # Preserve the existing research agent and tools.
+    builder.add_node("agent", agent_stage7)
+    builder.add_node("tools", ToolNode(TOOLS))
+
+    # Add the Stage 8 grounded RAG branch.
+    builder.add_node("policy_rag", stage8_policy_rag)
+
+    builder.add_edge(START, "load_profile")
+
+    # Route policy questions to RAG and other questions
+    # to the existing research agent.
+    builder.add_conditional_edges(
+        "load_profile",
+        route_stage8,
+        {
+            "policy_rag": "policy_rag",
+            "agent": "agent",
+        },
+    )
+
+    # Preserve the ReAct research-tool loop.
+    builder.add_conditional_edges(
+        "agent",
+        tools_condition,
+        {
+            "tools": "tools",
+            "__end__": "remember",
+        },
+    )
+
+    builder.add_edge("tools", "agent")
+
+    # Both paths update long-term memory.
+    builder.add_edge("policy_rag", "remember")
+    builder.add_edge("remember", END)
+
+    saver = (
+        checkpointer
+        if checkpointer is not None
+        else InMemorySaver()
+    )
+
+    memory_store = (
+        store
+        if store is not None
+        else InMemoryStore()
+    )
+
+    return builder.compile(
+        checkpointer=saver,
+        store=memory_store,
+    )
+
 # Current application architecture
 def build_graph():
-    """Return the latest research assistant graph."""
-    return build_stage7_graph()
+    """Return the latest research assistant graph with RAG."""
+    return build_stage8_graph()
