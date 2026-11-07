@@ -12,6 +12,8 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from app.rag_router import route_stage8
 from app.rag_workflow import build_stage8_workflow_graph
+from app.planning import planner, make_executor, replanner, should_continue
+from app.planning_router import route_stage9
 
 from app.nodes import (
     call_model,
@@ -379,7 +381,168 @@ def build_stage8_graph(checkpointer=None, store=None):
         store=memory_store,
     )
 
+# Stage 9: Planning Graph
+
+def build_stage9_graph():
+    """Build the Plan-Execute-Replan research workflow."""
+
+    # Reuse the Stage 5 ReAct agent without a checkpointer.
+    react_graph = build_stage5_graph()
+
+    builder = StateGraph(State)
+
+    # Add the planning nodes.
+    builder.add_node("planner", planner)
+    builder.add_node("executor", make_executor(react_graph))
+    builder.add_node("replanner", replanner)
+
+    # Create the initial plan.
+    builder.add_edge(START, "planner")
+
+    # Execute the first step.
+    builder.add_edge("planner", "executor")
+
+    # Review progress after each executed step.
+    builder.add_edge("executor", "replanner")
+
+    # Continue executing or finish.
+    builder.add_conditional_edges(
+        "replanner",
+        should_continue,
+        {
+            "executor": "executor",
+            "__end__": END,
+        },
+    )
+
+    return builder.compile()
+
+# Stage 9: Integrated Planning, RAG, and Research Agent
+
+
+def build_stage9_integrated_graph(checkpointer=None, store=None):
+    """Build the research assistant with planning intent routing."""
+
+    # Compile the Stage 9 planning workflow once.
+    planning_workflow = build_stage9_graph()
+
+    def planning_node(state: State) -> dict:
+        """Execute the planning workflow for the latest user request."""
+
+        question = next(
+            (
+                message.content
+                for message in reversed(state.get("messages", []))
+                if isinstance(message, HumanMessage)
+                and isinstance(message.content, str)
+            ),
+            "",
+        )
+
+        if not question:
+            return {
+                "messages": [
+                    AIMessage(content="Please provide a research request.")
+                ]
+            }
+
+        # Run planning in its own state so previous conversation
+        # steps do not mix with this request's execution plan.
+        result = planning_workflow.invoke(
+            {
+                "messages": [HumanMessage(content=question)],
+                "plan": [],
+                "past_steps": [],
+                "executed_tools": [],
+            },
+            config={"recursion_limit": 40},
+        )
+
+        final_answer = next(
+            (
+                str(message.content)
+                for message in reversed(result.get("messages", []))
+                if isinstance(message, AIMessage)
+                and message.content
+            ),
+            "The planning workflow did not produce a final answer.",
+        )
+
+        # Preserve the completed steps and tool calls in the
+        # parent graph for inspection and debugging.
+        return {
+            "messages": [AIMessage(content=final_answer)],
+            "past_steps": result.get("past_steps", []),
+            "executed_tools": result.get("executed_tools", []),
+        }
+
+    builder = StateGraph(
+        State,
+        context_schema=Context,
+    )
+
+    # Preserve long-term memory.
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("remember", remember)
+
+    # Preserve the research agent and ReAct tools.
+    builder.add_node("agent", agent_stage7)
+    builder.add_node("tools", ToolNode(TOOLS))
+
+    # Preserve Workflow RAG.
+    builder.add_node("policy_rag", stage8_policy_rag)
+
+    # Add Stage 9 planning.
+    builder.add_node("planning", planning_node)
+
+    builder.add_edge(START, "load_profile")
+
+    # Route each request to the appropriate workflow.
+    builder.add_conditional_edges(
+        "load_profile",
+        route_stage9,
+        {
+            "policy_rag": "policy_rag",
+            "agent": "agent",
+            "planning": "planning",
+        },
+    )
+
+    # Preserve the ReAct loop.
+    builder.add_conditional_edges(
+        "agent",
+        tools_condition,
+        {
+            "tools": "tools",
+            "__end__": "remember",
+        },
+    )
+
+    builder.add_edge("tools", "agent")
+
+    # All three paths return through long-term memory.
+    builder.add_edge("policy_rag", "remember")
+    builder.add_edge("planning", "remember")
+    builder.add_edge("remember", END)
+
+    saver = (
+        checkpointer
+        if checkpointer is not None
+        else InMemorySaver()
+    )
+
+    memory_store = (
+        store
+        if store is not None
+        else InMemoryStore()
+    )
+
+    return builder.compile(
+        checkpointer=saver,
+        store=memory_store,
+    )
+
 # Current application architecture
 def build_graph():
-    """Return the latest research assistant graph with RAG."""
-    return build_stage8_graph()
+    """Return the integrated research assistant with planning."""
+    return build_stage9_integrated_graph()

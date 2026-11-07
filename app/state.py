@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from typing_extensions import TypedDict
 from langchain_core.messages import AnyMessage
 from langgraph.graph.message import add_messages
+import operator
 
 
 class State(TypedDict, total=False):
@@ -13,7 +14,11 @@ class State(TypedDict, total=False):
     draft: str
     intent: str
     profile: dict
+    # Stage 9: Planning state
 
+    plan: list[str]
+    past_steps: Annotated[list[tuple[str, str]], operator.add]
+    executed_tools: Annotated[list[str], operator.add]
 
 # Stage 7: Runtime user identity
 

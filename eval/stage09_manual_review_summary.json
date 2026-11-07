@@ -1,0 +1,51 @@
+{
+  "experiment": "MAI580 Stage 9: Stage 5 ReAct vs Stage 9 Planning",
+  "review_method": "Manual scoring of saved final answers against explicit multi-part request requirements",
+  "rubrics": {
+    "L01": "Exact title, first author, year for both papers; year gap 0; same-year conclusion.",
+    "L02": "Exact title, first author, year for three papers; earliest ResNet 2015; latest DPO 2023; gap 8 years.",
+    "L03": "First author and year for three papers; identify all as 2022; report 2022 catalogue-wide count of 4 (not just 3 named papers).",
+    "L04": "Exact title, first author, year for three papers; oldest-to-newest chronology; gap 4 years.",
+    "L05": "Exact titles, first authors, years, catalogue keywords for DPO and ReAct; keyword-grounded comparison; newer DPO.",
+    "L06": "First authors, years, and catalogue keywords for ResNet and BERT; older ResNet; 3-year difference; keyword-grounded areas.",
+    "L07": "Exact titles, first authors, years for BERT, CoT, DPO; oldest-to-newest chronology; 5-year difference.",
+    "L08": "List ALL four 2022 catalogue papers (including FlashAttention); identify three named papers with full first authors and year; confirm all three appear."
+  },
+  "summary": {
+    "react": {
+      "requests": 8,
+      "complete": 8,
+      "completion_rate": 1.0,
+      "tool_calls": 27,
+      "total_llm_tokens": 16031,
+      "input_tokens": 13995,
+      "output_tokens": 2036,
+      "total_latency_seconds": 31.11,
+      "avg_latency_seconds": 3.889,
+      "errors": 0
+    },
+    "planning": {
+      "requests": 8,
+      "complete": 6,
+      "completion_rate": 0.75,
+      "tool_calls": 19,
+      "total_llm_tokens": 37666,
+      "input_tokens": 32717,
+      "output_tokens": 4949,
+      "total_latency_seconds": 73.28,
+      "avg_latency_seconds": 9.16,
+      "errors": 0
+    }
+  },
+  "strict_result": {
+    "react": "8/8 (100%)",
+    "planning": "6/8 (75%)"
+  },
+  "sensitivity_analysis": {
+    "L03_narrow_reading": "If L03 asks only how many of the three named papers share 2022, Planning L03 passes; Planning becomes 7/8 (87.5%)."
+  },
+  "review_notes": {
+    "L03": "The local catalogue had four 2022 papers, as shown in the saved L08 executor response.",
+    "L08": "Planner execution retrieved FlashAttention but final answer omitted it."
+  }
+}
