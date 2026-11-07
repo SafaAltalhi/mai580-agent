@@ -1,0 +1,37 @@
+{
+  "user_a_recall": "You are studying the programme \"Artificial Intelligence,\" and you have completed the course \"SE 301.\"",
+  "user_b_recall": "You are studying the Cybersecurity programme, and you have completed the course CY 410.",
+  "profile_a_before": {
+    "programme": "Artificial Intelligence",
+    "completed": [
+      "SE 301"
+    ],
+    "preferences": []
+  },
+  "profile_b": {
+    "programme": "Cybersecurity",
+    "completed": [
+      "CY 410"
+    ],
+    "preferences": []
+  },
+  "profile_a_after": {
+    "programme": "Artificial Intelligence",
+    "completed": [
+      "SE 302"
+    ],
+    "preferences": []
+  },
+  "profile_b_after": {
+    "programme": "Cybersecurity",
+    "completed": [
+      "CY 410"
+    ],
+    "preferences": []
+  },
+  "checks": {
+    "User A correction applied": true,
+    "User B memory retained": true,
+    "No cross-user course leakage": true
+  }
+}

@@ -1,5 +1,5 @@
 from typing import Annotated
-
+from dataclasses import dataclass
 from typing_extensions import TypedDict
 from langchain_core.messages import AnyMessage
 from langgraph.graph.message import add_messages
@@ -12,3 +12,13 @@ class State(TypedDict, total=False):
     analysis: str
     draft: str
     intent: str
+    profile: dict
+
+
+# Stage 7: Runtime user identity
+
+@dataclass(frozen=True)
+class Context:
+    """User identity provided by the application at runtime."""
+
+    user_id: str

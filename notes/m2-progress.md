@@ -1,4 +1,3 @@
-
 # MAI580 — Milestone 2 Progress Note
 
 ## Stage 6: Short-Term Memory
@@ -134,3 +133,182 @@ correct thread identifier. The token experiment demonstrated
 a 5.47% reduction in total input tokens over 15 turns.
 These results establish the foundation for Stage 7,
 which will introduce long-term memory across conversations.
+
+---
+
+## Stage 7: Long-Term Memory
+
+### Objective
+
+Extend the AI Research Assistant with long-term user memory
+that can be accessed across separate conversation threads,
+while maintaining isolation between different users.
+
+### Implementation
+
+Stage 7 introduces a structured user profile with three
+fields: `programme`, `completed`, and `preferences`.
+
+A `Context` dataclass supplies the `user_id` at runtime,
+rather than allowing the language model to determine
+which user's memory to access.
+
+The implementation uses `InMemoryStore` with a user-specific
+namespace, `("students", user_id)`, to separate profiles.
+
+The graph follows this workflow:
+
+`START -> load_profile -> agent <-> tools -> remember -> END`
+
+The `load_profile` node retrieves existing user information
+before the agent responds. The `agent_stage7` node makes
+this information available to the research assistant.
+The `remember` node uses structured extraction to update
+the stored profile with newly stated or corrected facts.
+
+The command-line interface also supports `/new` to start
+a new conversation and `/forget` to delete the current
+user's stored profile.
+
+### Experiment: Cross-Thread Memory and User Isolation
+
+The experiment used two simulated users, with two
+conversation threads per user.
+
+User A initially stated that their programme was
+Artificial Intelligence and that they had completed
+SE 301.
+
+User B stated that their programme was Cybersecurity
+and that they had completed CY 410.
+
+Both users subsequently started new conversation
+threads and asked the assistant to recall their
+programme and completed course.
+
+| Evaluation                     | Observed Result                 | Status |
+| ------------------------------ | ------------------------------- | ------ |
+| User A: cross-thread recall    | Artificial Intelligence, SE 301 | PASS   |
+| User B: cross-thread recall    | Cybersecurity, CY 410           | PASS   |
+| User A: correction             | SE 301 replaced by SE 302       | PASS   |
+| User B: profile unchanged      | Cybersecurity, CY 410           | PASS   |
+| Cross-user information leakage | None observed                   | PASS   |
+
+The stored profile for User A was updated from:
+
+`{"programme": "Artificial Intelligence", "completed": ["SE 301"], "preferences": []}`
+
+to:
+
+`{"programme": "Artificial Intelligence", "completed": ["SE 302"], "preferences": []}`
+
+User B's profile remained unchanged throughout
+the correction experiment.
+
+These observations demonstrate successful cross-thread
+recall, user-specific memory isolation, and correction
+of previously stored information in the tested scenarios.
+
+Evidence: `eval/stage07_user_memory_results.json`.
+
+### Memory Deletion Verification
+
+The `/forget` command was tested separately using the
+interactive research assistant.
+
+After deleting the user profile and starting a new thread,
+the assistant no longer recalled the previously stored
+completed courses.
+
+This verifies deletion from the long-term profile store
+in the tested session. It does not establish deletion
+of earlier conversation checkpoints.
+
+### Automated Testing
+
+Three Stage 7 automated tests were added:
+
+1. Profile retrieval across different conversation threads.
+2. Isolation of profiles belonging to different users.
+3. Correction and deletion of stored profile information.
+
+The tests used mocked model responses and deterministic
+profile extraction to avoid external API dependencies.
+
+The complete project test suite passed:
+
+**29 tests passed, 0 failures.**
+
+All earlier tests from Stages 1–6 remained passing.
+
+### Reflection 1: Which facts belong in the checkpointer
+
+and which in the store?
+
+The checkpointer should contain conversation-specific
+state, including messages, tool interactions, and graph
+execution information associated with a particular thread.
+The long-term store should contain reusable user facts,
+such as academic programmes, completed courses, and
+research preferences. These facts should remain accessible
+when the same user starts a different conversation.
+Separating these responsibilities prevents the assistant
+from depending on conversation history as the authoritative
+source of persistent user information.
+
+### Reflection 2: What is the risk of writing to memory
+
+on every turn?
+
+Updating memory after every turn increases model calls,
+latency, and computational cost. It also creates a risk
+of storing irrelevant, incorrect, or temporary information
+as permanent user facts. Repeated extraction may overwrite
+previously correct information or introduce inconsistencies
+when user statements are ambiguous. A more robust system
+should validate important updates, distinguish explicit
+facts from inferred information, and avoid unnecessary
+writes.
+
+### Reflection 3: Why must user_id come from context
+
+and not from the conversation?
+
+A user identifier determines which long-term profile
+the application is permitted to access. If the identifier
+were taken from conversation text, a user or malicious
+instruction could attempt to access another person's
+stored information. The application must therefore supply
+the user identity through trusted runtime context rather
+than allowing the model to select it. In a production
+system, this context should be established through an
+authenticated session and verified access controls.
+
+### Limitations and Future Improvements
+
+The current `InMemoryStore` supports memory across threads
+within the same Python process, but it does not persist
+user profiles after the process terminates.
+
+The manually entered user ID is suitable for a controlled
+course demonstration, but it is not an authentication
+mechanism.
+
+The `/forget` command deletes the long-term profile,
+but earlier thread checkpoints may still contain
+conversation data. Complete deletion would require
+additional checkpoint and data-lifecycle controls.
+
+Profile extraction currently runs after each response,
+which can increase cost and may introduce unnecessary
+memory updates.
+
+### Stage 7 Conclusion
+
+Stage 7 successfully extended the research assistant
+from thread-level conversation memory to user-specific
+long-term memory. The experiment demonstrated that
+profiles were accessible across threads, remained isolated
+between the two tested users, and could be corrected
+and deleted. All 29 automated tests passed, preserving
+the functionality developed in Stages 1–6.

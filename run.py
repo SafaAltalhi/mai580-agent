@@ -5,39 +5,64 @@ from langchain_core.messages import HumanMessage
 from langgraph.errors import GraphRecursionError
 
 from app.graph import build_graph
+from app.state import Context
 
 
-# Stage 6: ReAct Agent with Short-Term Memory
+# Stage 7: Research Assistant with Long-Term Memory
 graph = build_graph()
 
 RECURSION_LIMIT = 12
 
-# Create a unique conversation thread
+print("AI Research Assistant — Stage 7")
+print("Long-term memory enabled.")
+
+# The application supplies the user identity.
+user_id = input("Enter your user ID: ").strip()
+
+while not user_id:
+    print("A user ID is required.")
+    user_id = input("Enter your user ID: ").strip()
+
+context = Context(user_id=user_id)
+
+# Each conversation has its own thread ID.
 thread_id = str(uuid.uuid4())
 
-print("AI Research Assistant — Stage 6")
-print("Short-term memory enabled.")
-print("Commands: /new, exit, quit")
+print(f"Session started for user: {user_id}")
+print("Commands: /new, /forget, exit, quit")
 
 
 while True:
     question = input("\nyou> ").strip()
 
+    if not question:
+        continue
+
     if question.lower() in {"exit", "quit"}:
         print("Session ended.")
         break
 
-    # Start a new independent conversation
+    # Start a new conversation for the same user.
     if question.lower() == "/new":
         thread_id = str(uuid.uuid4())
         print("agent> New conversation started.")
         continue
 
-    if not question:
+    # Delete this user's long-term profile.
+    if question.lower() == "/forget":
+        namespace = ("students", context.user_id)
+
+        graph.store.delete(namespace, "profile")
+
+        # Start a new thread to avoid reusing old context.
+        thread_id = str(uuid.uuid4())
+
+        print(
+            "agent> Long-term profile deleted. "
+            "New conversation started."
+        )
         continue
 
-    # Every request in this conversation uses
-    # the same thread_id.
     config = {
         "configurable": {
             "thread_id": thread_id
@@ -53,6 +78,7 @@ while True:
                 ]
             },
             config=config,
+            context=context,
         )
 
         print(

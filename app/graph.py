@@ -5,6 +5,9 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 from app.state import State
 from app.tools import TOOLS
+from langgraph.store.memory import InMemoryStore
+from app.state import Context
+from app.nodes import agent_stage7, load_profile, remember
 
 from app.nodes import (
     call_model,
@@ -214,8 +217,62 @@ def build_stage6_graph(checkpointer=None, trim_enabled=True):
 
     return builder.compile(checkpointer=saver)
 
+# Stage 7: Long-Term Memory Graph
+
+def build_stage7_graph(checkpointer=None, store=None):
+    """Build a research assistant with cross-thread user memory."""
+
+    builder = StateGraph(
+        State,
+        context_schema=Context,
+    )
+
+    # Add long-term memory nodes.
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("remember", remember)
+
+    # Reuse the research agent and tools.
+    builder.add_node("agent", agent_stage7)
+    builder.add_node("tools", ToolNode(TOOLS))
+
+    # Load the user profile before the agent responds.
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "agent")
+
+    # Preserve the ReAct tool-use loop.
+    builder.add_conditional_edges(
+        "agent",
+        tools_condition,
+        {
+            "tools": "tools",
+            "__end__": "remember",
+        },
+    )
+
+    builder.add_edge("tools", "agent")
+
+    # Save updated profile after the final response.
+    builder.add_edge("remember", END)
+
+    # Support dependency injection for tests.
+    saver = (
+        checkpointer
+        if checkpointer is not None
+        else InMemorySaver()
+    )
+
+    memory_store = (
+        store
+        if store is not None
+        else InMemoryStore()
+    )
+
+    return builder.compile(
+        checkpointer=saver,
+        store=memory_store,
+    )
 
 # Current application architecture
 def build_graph():
-    """Return the current default research assistant graph."""
-    return build_stage6_graph()
+    """Return the latest research assistant graph."""
+    return build_stage7_graph()

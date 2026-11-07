@@ -15,6 +15,7 @@ def test_recursion_limit_handling():
     with (
         patch("app.graph.build_graph") as mock_build,
         patch("builtins.input", side_effect=[
+            "test-user",
             "Find research papers",
             "exit",
         ]),
