@@ -14,14 +14,17 @@ class State(TypedDict, total=False):
     draft: str
     intent: str
     profile: dict
-    # Stage 9: Planning state
 
+        # Stage 9: Planning state
     plan: list[str]
     past_steps: Annotated[list[tuple[str, str]], operator.add]
     executed_tools: Annotated[list[str], operator.add]
 
-# Stage 7: Runtime user identity
+    # Stage 10: Hybrid architecture
+    complexity: str
 
+
+# Stage 7: Runtime user identity
 @dataclass(frozen=True)
 class Context:
     """User identity provided by the application at runtime."""

@@ -509,7 +509,6 @@ Workflow RAG was more token-efficient for these direct
 policy questions. The complete project suite passed all
 34 automated tests, preserving Stages 1–7.
 
-
 ---
 
 ## Stage 9: Planning (Plan–Execute–Replan)
@@ -554,3 +553,45 @@ The results motivate a complexity-aware architecture for Stage 10: use a direct 
 - `notes/stage09_evaluation_summary.md` — detailed analysis
 
 Stage 9-specific safety tests previously passed (three tests). **A complete regression run across Stages 1–9 should be performed before creating the `stage-09` Git tag.**
+
+
+---
+
+## Stage 10: Hybrid Architecture
+
+### Objective and implementation
+
+Build a request-complexity router with structured output, choosing between Direct LLM, predictable compiled workflows (policy RAG or catalogue retrieval), and the Stage 9 planning subgraph. The parent graph retains user-specific long-term memory and shares a compatible state with its workflow/planner subgraphs. Four comparable system configurations were evaluated: Direct LLM, Workflow Only, Agent Only (Stage 5 ReAct), and Hybrid.
+
+### Experiment and success evaluation
+
+The fixed benchmark contained 30 requests, evenly distributed across simple, predictable and complex tasks. Each of the four architectures answered the same 30 requests, giving **120 executions**, with no runtime errors. A manual audit checked every saved answer against all explicitly requested fields, comparisons, calculations, and source citations. Importantly, runtime completion was **not** counted as task success unless the answer satisfied the requirements.
+
+| Metric                          |    Direct LLM | Workflow Only |    Agent Only |        Hybrid |
+| ------------------------------- | ------------: | ------------: | ------------: | ------------: |
+| Task success                    | 10/30 (33.3%) | 10/30 (33.3%) | 25/30 (83.3%) | 27/30 (90.0%) |
+| Simple successes                |         10/10 |          0/10 |         10/10 |         10/10 |
+| Predictable successes           |          0/10 |         10/10 |          5/10 |         10/10 |
+| Complex successes               |          0/10 |          0/10 |         10/10 |          7/10 |
+| Total LLM tokens                |         7,949 |         4,088 |        39,381 |        65,560 |
+| Total latency                   |       49.05 s |        8.03 s |       63.29 s |      165.08 s |
+| Estimated LLM cost (total)      |     $0.009172 |     $0.002178 |     $0.021344 |     $0.035237 |
+| LLM cost per successful request |     $0.000917 |     $0.000218 |     $0.000854 |     $0.001305 |
+
+![Reliability versus estimated LLM cost](stage10_reliability_vs_cost.png)
+
+The Hybrid achieved the highest observed success rate (**90.0%**, 27/30). Agent Only succeeded on **83.3%** (25/30) at a lower total estimated LLM cost (**$0.021344** versus **$0.035237**) and a lower cost per success (**$0.000854** versus **$0.001305**). Workflow Only was cheaper but covered only 10/30 tasks; many unsupported responses consumed zero LLM tokens without completing the request. All cost figures exclude embeddings and infrastructure.
+
+### Reflection 1 — Where did the hybrid lose to a single architecture, and why?
+
+The Hybrid lost to the ReAct Agent on several complex catalogue tasks. In C03 the planner spent 41.754 seconds without enumerating all four papers from 2022, whereas the ReAct Agent completed the answer in 3.779 seconds. In C08 it retrieved the right set of papers but gave the wrong first author for ReAct, and in C09 it misrouted an ordering task to a metadata-only workflow. These failures show that extra planning and routing stages can introduce synthesis or selection errors instead of improving reliability.
+
+### Reflection 2 — What does a misroute cost in each direction?
+
+Routing an overly complex request to a simple architecture can produce a quick but incomplete or inaccurate answer, such as C09's unsorted catalogue records or the ungrounded Direct LLM answers to policy-specific requests. Routing a simple or predictable request to a heavier architecture can preserve correctness but adds avoidable latency, LLM tokens, and monetary cost. The Hybrid's classifier also imposes overhead even when it eventually selects a zero-LLM deterministic catalogue lookup. Misrouting therefore carries either a quality cost (underpowered path) or an efficiency cost (overpowered path), and occasionally both.
+
+### Conclusion and limitations
+
+On this limited 30-question educational benchmark, Hybrid has the highest observed task success, but Agent Only offers the better cost/coverage trade-off among the broadly capable systems. A more efficient selector should reserve planning for tasks that actually require adaptive decomposition, and choose direct, deterministic workflow or ReAct as appropriate. These observations are based on a single run per prompt, an in-memory synthetic research corpus and estimated LLM-only costs; they do not establish broad statistical generalization.
+
+Evidence: `eval/stage10_model_comparison.json`, `eval/stage10_model_comparison_scored.json`, `eval/stage10_manual_review_completed.csv`, `eval/stage10_review_summary.json`, and `notes/stage10_evaluation_summary.md`.

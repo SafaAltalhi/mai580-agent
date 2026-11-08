@@ -1,0 +1,147 @@
+{
+  "experiment": "MAI580 Stage 10: four-architecture comparison",
+  "evaluations": 120,
+  "technical_errors": 0,
+  "methodology": "All 120 saved answers independently checked against benchmark success criteria and local reference entries. Policy answers require correct document citations; raw metadata does not satisfy explicit synthesis requests.",
+  "architectures": [
+    {
+      "architecture": "direct_llm",
+      "requests": 30,
+      "successes": 10,
+      "success_rate": 0.3333333333333333,
+      "failures": 20,
+      "total_llm_tokens": 7949,
+      "total_latency_seconds": 49.049,
+      "mean_latency_seconds_per_request": 1.6349666666666667,
+      "estimated_total_llm_cost_usd": 0.0091724,
+      "mean_llm_cost_usd_per_request": 0.00030574666666666666,
+      "llm_cost_usd_per_successful_request": 0.00091724,
+      "total_tool_operations": 0,
+      "by_class": {
+        "simple": {
+          "successes": 10,
+          "count": 10
+        },
+        "predictable": {
+          "successes": 0,
+          "count": 10
+        },
+        "complex": {
+          "successes": 0,
+          "count": 10
+        }
+      }
+    },
+    {
+      "architecture": "workflow_only",
+      "requests": 30,
+      "successes": 10,
+      "success_rate": 0.3333333333333333,
+      "failures": 20,
+      "total_llm_tokens": 4088,
+      "total_latency_seconds": 8.028,
+      "mean_latency_seconds_per_request": 0.2676,
+      "estimated_total_llm_cost_usd": 0.0021776,
+      "mean_llm_cost_usd_per_request": 7.258666666666667e-05,
+      "llm_cost_usd_per_successful_request": 0.00021776,
+      "total_tool_operations": 37,
+      "by_class": {
+        "simple": {
+          "successes": 0,
+          "count": 10
+        },
+        "predictable": {
+          "successes": 10,
+          "count": 10
+        },
+        "complex": {
+          "successes": 0,
+          "count": 10
+        }
+      }
+    },
+    {
+      "architecture": "agent_only",
+      "requests": 30,
+      "successes": 25,
+      "success_rate": 0.8333333333333334,
+      "failures": 5,
+      "total_llm_tokens": 39381,
+      "total_latency_seconds": 63.293,
+      "mean_latency_seconds_per_request": 2.109766666666667,
+      "estimated_total_llm_cost_usd": 0.0213444,
+      "mean_llm_cost_usd_per_request": 0.00071148,
+      "llm_cost_usd_per_successful_request": 0.000853776,
+      "total_tool_operations": 45,
+      "by_class": {
+        "simple": {
+          "successes": 10,
+          "count": 10
+        },
+        "predictable": {
+          "successes": 5,
+          "count": 10
+        },
+        "complex": {
+          "successes": 10,
+          "count": 10
+        }
+      }
+    },
+    {
+      "architecture": "hybrid",
+      "requests": 30,
+      "successes": 27,
+      "success_rate": 0.9,
+      "failures": 3,
+      "total_llm_tokens": 65560,
+      "total_latency_seconds": 165.078,
+      "mean_latency_seconds_per_request": 5.5026,
+      "estimated_total_llm_cost_usd": 0.0352372,
+      "mean_llm_cost_usd_per_request": 0.0011745733333333335,
+      "llm_cost_usd_per_successful_request": 0.0013050814814814817,
+      "total_tool_operations": 35,
+      "by_class": {
+        "simple": {
+          "successes": 10,
+          "count": 10
+        },
+        "predictable": {
+          "successes": 10,
+          "count": 10
+        },
+        "complex": {
+          "successes": 7,
+          "count": 10
+        }
+      }
+    }
+  ],
+  "notable_cases": [
+    {
+      "id": "C03",
+      "architecture": "hybrid",
+      "issue": "Missed all four 2022 catalogue records; no FlashAttention; 41.754 seconds and $0.0035468 LLM cost."
+    },
+    {
+      "id": "C08",
+      "architecture": "hybrid",
+      "issue": "Listed four 2022 papers, but used Yao Fu instead of Shunyu Yao."
+    },
+    {
+      "id": "C09",
+      "architecture": "hybrid",
+      "issue": "Misrouted to predictable/catalogue and failed required sorting and shared-year conclusion."
+    },
+    {
+      "id": "P03",
+      "architecture": "direct_llm",
+      "issue": "Invented seven-year data retention rule instead of five years after final report."
+    },
+    {
+      "id": "P01-P05",
+      "architecture": "agent_only",
+      "issue": "Content mostly correct; expected source filename citations missing on five policy questions."
+    }
+  ]
+}

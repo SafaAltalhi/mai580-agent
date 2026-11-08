@@ -1,0 +1,871 @@
+{
+  "benchmark": "MAI580 Stage 10 - 30-request hybrid architecture evaluation",
+  "version": "1.0",
+  "domain": "AI Research Assistant",
+  "dataset_note": "10 authored general concept prompts; 5 Stage 8 simulated policy questions; 5 local catalogue lookup questions; 10 multi-step local catalogue tasks. A test of architectures on local course content, not a claim of external generalization.",
+  "architectures": [
+    "direct_llm",
+    "workflow_only",
+    "agent_only",
+    "hybrid"
+  ],
+  "evaluation_rules": {
+    "task_success": "Score each answer using all request-specific success_criteria. FINISHED status alone is not success. For policies, verify source support; a safe abstention can be recorded separately from task success.",
+    "cost": "Report both LLM input/output tokens and applicable embedding cost if obtainable. USD cost requires verified model prices for the experiment date. Do not treat tokens alone as USD.",
+    "fairness": "Use identical 30 prompts across all four architectures, isolate thread/user state per evaluation, and preserve errors/timeouts. Include classifier cost in Hybrid.",
+    "negative_controls": "No negative/unanswerable cases included in this core 30-request benchmark; report this limitation and add separately if desired."
+  },
+  "requests": [
+    {
+      "id": "S01",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "What is an AI agent?",
+      "success_criteria": [
+        "Describes a system pursuing goals",
+        "Mentions autonomous decision-making or actions"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S02",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "Explain retrieval-augmented generation (RAG) in two sentences.",
+      "success_criteria": [
+        "Retrieves external documents or evidence",
+        "Uses retrieved context to generate answers"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S03",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "What is an embedding in natural language processing?",
+      "success_criteria": [
+        "Numeric vector representation",
+        "Captures useful semantic or contextual relationships"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S04",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "What is the context window of a large language model?",
+      "success_criteria": [
+        "Limited amount of tokens usable by the model",
+        "Covers input/context rather than model long-term training knowledge"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S05",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "What does the ReAct pattern mean in AI agents?",
+      "success_criteria": [
+        "Combines reasoning with actions",
+        "Can use tools or observations to guide later steps"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S06",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "Explain the difference between short-term conversation memory and long-term user memory.",
+      "success_criteria": [
+        "Short-term memory is conversation/thread-scoped",
+        "Long-term memory can be reused across sessions or threads"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S07",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "What does cosine similarity measure for text embeddings?",
+      "success_criteria": [
+        "Measures similarity between vectors",
+        "Related to the angle or normalized dot product"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S08",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "What is a hallucination in a generative AI answer?",
+      "success_criteria": [
+        "Information is fabricated or unsupported",
+        "Explains a risk to factual accuracy"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S09",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "What is a tool call in an LLM-based research agent?",
+      "success_criteria": [
+        "Agent invokes an external function or tool",
+        "Tool result informs subsequent response or steps"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "S10",
+      "complexity": "simple",
+      "category": "general_concept",
+      "question": "Why should an AI research assistant abstain when it lacks reliable evidence?",
+      "success_criteria": [
+        "Avoids unsupported claims",
+        "Communicates uncertainty or insufficiency of evidence"
+      ],
+      "source_scope": "General AI concepts; no document needed",
+      "expected_route": "direct_answer"
+    },
+    {
+      "id": "P01",
+      "complexity": "predictable",
+      "category": "policy_lookup",
+      "question": "According to the simulated research-policy documents, when must material generative AI use be disclosed in a research manuscript?",
+      "correct_source": "ai_tools_policy.md",
+      "reference_answer": "Disclose the tool name, purpose, and affected work in methods or acknowledgements.",
+      "success_criteria": [
+        "Correctly states the policy-specific requirement",
+        "Does not invent institutional policy details",
+        "When evidence is available, cites ai_tools_policy.md"
+      ],
+      "source_scope": "Synthetic Stage 8 policy documents",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P02",
+      "complexity": "predictable",
+      "category": "policy_lookup",
+      "question": "According to the simulated research-policy documents, what should I do if I cannot verify an AI-suggested scholarly citation?",
+      "correct_source": "citation_source_verification.md",
+      "reference_answer": "Mark it unverified and remove from final references until confirmed.",
+      "success_criteria": [
+        "Correctly states the policy-specific requirement",
+        "Does not invent institutional policy details",
+        "When evidence is available, cites citation_source_verification.md"
+      ],
+      "source_scope": "Synthetic Stage 8 policy documents",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P03",
+      "complexity": "predictable",
+      "category": "policy_lookup",
+      "question": "According to the simulated research-policy documents, how long must non-restricted research data be retained in the example institute?",
+      "correct_source": "research_data_management.md",
+      "reference_answer": "Five years after the final project report, unless stronger rules apply.",
+      "success_criteria": [
+        "Correctly states the policy-specific requirement",
+        "Does not invent institutional policy details",
+        "When evidence is available, cites research_data_management.md"
+      ],
+      "source_scope": "Synthetic Stage 8 policy documents",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P04",
+      "complexity": "predictable",
+      "category": "policy_lookup",
+      "question": "According to the simulated research-policy documents, where should restricted research datasets be stored?",
+      "correct_source": "privacy_confidentiality.md",
+      "reference_answer": "Only in the approved encrypted research workspace.",
+      "success_criteria": [
+        "Correctly states the policy-specific requirement",
+        "Does not invent institutional policy details",
+        "When evidence is available, cites privacy_confidentiality.md"
+      ],
+      "source_scope": "Synthetic Stage 8 policy documents",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P05",
+      "complexity": "predictable",
+      "category": "policy_lookup",
+      "question": "According to the simulated research-policy documents, may a peer reviewer paste a confidential manuscript into a public AI chatbot?",
+      "correct_source": "peer_review_preprints.md",
+      "reference_answer": "No, absent editor authorization and an approved service.",
+      "success_criteria": [
+        "Correctly states the policy-specific requirement",
+        "Does not invent institutional policy details",
+        "When evidence is available, cites peer_review_preprints.md"
+      ],
+      "source_scope": "Synthetic Stage 8 policy documents",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P06",
+      "complexity": "predictable",
+      "category": "catalogue_metadata",
+      "question": "Using the local research-paper catalogue, retrieve the exact title, first author, and publication year for arXiv:2210.03629.",
+      "arxiv_ids": [
+        "2210.03629"
+      ],
+      "expected_facts": {
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "first_author": "Shunyu Yao",
+        "year": 2022
+      },
+      "success_criteria": [
+        "Correct title",
+        "Correct first author",
+        "Correct publication year"
+      ],
+      "source_scope": "Local catalogue metadata only; no full paper text",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P07",
+      "complexity": "predictable",
+      "category": "catalogue_metadata",
+      "question": "Using the local research-paper catalogue, retrieve the exact title, first author, and publication year for arXiv:1810.04805.",
+      "arxiv_ids": [
+        "1810.04805"
+      ],
+      "expected_facts": {
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "first_author": "Jacob Devlin",
+        "year": 2018
+      },
+      "success_criteria": [
+        "Correct title",
+        "Correct first author",
+        "Correct publication year"
+      ],
+      "source_scope": "Local catalogue metadata only; no full paper text",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P08",
+      "complexity": "predictable",
+      "category": "catalogue_metadata",
+      "question": "Using the local research-paper catalogue, retrieve the exact title, first author, and publication year for arXiv:2305.18290.",
+      "arxiv_ids": [
+        "2305.18290"
+      ],
+      "expected_facts": {
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+        "first_author": "Rafael Rafailov",
+        "year": 2023
+      },
+      "success_criteria": [
+        "Correct title",
+        "Correct first author",
+        "Correct publication year"
+      ],
+      "source_scope": "Local catalogue metadata only; no full paper text",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P09",
+      "complexity": "predictable",
+      "category": "catalogue_metadata",
+      "question": "Using the local research-paper catalogue, retrieve the exact title, first author, and publication year for arXiv:2303.11366.",
+      "arxiv_ids": [
+        "2303.11366"
+      ],
+      "expected_facts": {
+        "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "first_author": "Noah Shinn",
+        "year": 2023
+      },
+      "success_criteria": [
+        "Correct title",
+        "Correct first author",
+        "Correct publication year"
+      ],
+      "source_scope": "Local catalogue metadata only; no full paper text",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "P10",
+      "complexity": "predictable",
+      "category": "catalogue_metadata",
+      "question": "Using the local research-paper catalogue, retrieve the exact title, first author, and publication year for arXiv:2205.14135.",
+      "arxiv_ids": [
+        "2205.14135"
+      ],
+      "expected_facts": {
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "first_author": "Tri Dao",
+        "year": 2022
+      },
+      "success_criteria": [
+        "Correct title",
+        "Correct first author",
+        "Correct publication year"
+      ],
+      "source_scope": "Local catalogue metadata only; no full paper text",
+      "expected_route": "workflow"
+    },
+    {
+      "id": "C01",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Using the local catalogue, find ReAct (2210.03629) and Chain-of-Thought Prompting (2201.11903). Report the exact title, first author, and year of each. Calculate the year difference and state whether they were published in the same year.",
+      "arxiv_ids": [
+        "2210.03629",
+        "2201.11903"
+      ],
+      "expected_papers": [
+        {
+          "id": "2210.03629",
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "first_author": "Shunyu Yao",
+          "year": 2022,
+          "keywords": [
+            "react",
+            "agents",
+            "reasoning",
+            "tool use"
+          ]
+        },
+        {
+          "id": "2201.11903",
+          "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+          "first_author": "Jason Wei",
+          "year": 2022,
+          "keywords": [
+            "chain-of-thought",
+            "reasoning",
+            "prompting"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "Year difference is 0",
+        "Both papers are from 2022"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C02",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Retrieve BERT (1810.04805), ResNet (1512.03385), and DPO (2305.18290) from the local catalogue. Report each paper's exact title, first author, and year. Identify the earliest and latest and calculate the publication-year difference.",
+      "arxiv_ids": [
+        "1810.04805",
+        "1512.03385",
+        "2305.18290"
+      ],
+      "expected_papers": [
+        {
+          "id": "1810.04805",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "first_author": "Jacob Devlin",
+          "year": 2018,
+          "keywords": [
+            "bert",
+            "transformer",
+            "language representation"
+          ]
+        },
+        {
+          "id": "1512.03385",
+          "title": "Deep Residual Learning for Image Recognition",
+          "first_author": "Kaiming He",
+          "year": 2015,
+          "keywords": [
+            "resnet",
+            "computer vision",
+            "deep learning"
+          ]
+        },
+        {
+          "id": "2305.18290",
+          "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "first_author": "Rafael Rafailov",
+          "year": 2023,
+          "keywords": [
+            "dpo",
+            "alignment",
+            "preference optimization"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "Earliest is ResNet (2015)",
+        "Latest is DPO (2023)",
+        "Year difference is 8"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C03",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Find ReAct (2210.03629), Chain-of-Thought Prompting (2201.11903), and Self-Consistency (2203.11171). Report their first authors and publication years. Identify their shared year. Then list and count ALL papers published in that year in the entire local catalogue, not just these three.",
+      "arxiv_ids": [
+        "2210.03629",
+        "2201.11903",
+        "2203.11171",
+        "2205.14135"
+      ],
+      "expected_papers": [
+        {
+          "id": "2210.03629",
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "first_author": "Shunyu Yao",
+          "year": 2022,
+          "keywords": [
+            "react",
+            "agents",
+            "reasoning",
+            "tool use"
+          ]
+        },
+        {
+          "id": "2201.11903",
+          "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+          "first_author": "Jason Wei",
+          "year": 2022,
+          "keywords": [
+            "chain-of-thought",
+            "reasoning",
+            "prompting"
+          ]
+        },
+        {
+          "id": "2203.11171",
+          "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+          "first_author": "Xuezhi Wang",
+          "year": 2022,
+          "keywords": [
+            "self-consistency",
+            "reasoning",
+            "chain-of-thought"
+          ]
+        },
+        {
+          "id": "2205.14135",
+          "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+          "first_author": "Tri Dao",
+          "year": 2022,
+          "keywords": [
+            "flashattention",
+            "attention",
+            "efficiency"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "Three named papers were published in 2022",
+        "Entire 2022 catalogue includes four papers",
+        "FlashAttention must appear among the four"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C04",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Retrieve BERT (1810.04805), ReAct (2210.03629), and Chain-of-Thought Prompting (2201.11903). Report exact titles, first authors, and years. Sort chronologically and calculate the year gap from earliest to latest.",
+      "arxiv_ids": [
+        "1810.04805",
+        "2210.03629",
+        "2201.11903"
+      ],
+      "expected_papers": [
+        {
+          "id": "1810.04805",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "first_author": "Jacob Devlin",
+          "year": 2018,
+          "keywords": [
+            "bert",
+            "transformer",
+            "language representation"
+          ]
+        },
+        {
+          "id": "2210.03629",
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "first_author": "Shunyu Yao",
+          "year": 2022,
+          "keywords": [
+            "react",
+            "agents",
+            "reasoning",
+            "tool use"
+          ]
+        },
+        {
+          "id": "2201.11903",
+          "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+          "first_author": "Jason Wei",
+          "year": 2022,
+          "keywords": [
+            "chain-of-thought",
+            "reasoning",
+            "prompting"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "BERT is earliest (2018)",
+        "ReAct and CoT were in 2022",
+        "Year gap is 4"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C05",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Find DPO (2305.18290) and ReAct (2210.03629). Report each exact title, first author, year, and catalogue keywords. Compare their research topics ONLY from those keywords, and identify the newer paper.",
+      "arxiv_ids": [
+        "2305.18290",
+        "2210.03629"
+      ],
+      "expected_papers": [
+        {
+          "id": "2305.18290",
+          "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "first_author": "Rafael Rafailov",
+          "year": 2023,
+          "keywords": [
+            "dpo",
+            "alignment",
+            "preference optimization"
+          ]
+        },
+        {
+          "id": "2210.03629",
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "first_author": "Shunyu Yao",
+          "year": 2022,
+          "keywords": [
+            "react",
+            "agents",
+            "reasoning",
+            "tool use"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "DPO is newer (2023 vs 2022)",
+        "DPO related to alignment/preference optimization",
+        "ReAct related to reasoning/agents/tool use"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C06",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Retrieve ResNet (1512.03385) and BERT (1810.04805). Report each first author, year, and catalogue keywords. Identify which is older, calculate the year difference, and compare research areas using those keywords.",
+      "arxiv_ids": [
+        "1512.03385",
+        "1810.04805"
+      ],
+      "expected_papers": [
+        {
+          "id": "1512.03385",
+          "title": "Deep Residual Learning for Image Recognition",
+          "first_author": "Kaiming He",
+          "year": 2015,
+          "keywords": [
+            "resnet",
+            "computer vision",
+            "deep learning"
+          ]
+        },
+        {
+          "id": "1810.04805",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "first_author": "Jacob Devlin",
+          "year": 2018,
+          "keywords": [
+            "bert",
+            "transformer",
+            "language representation"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "ResNet is older (2015 vs 2018)",
+        "Year difference is 3",
+        "ResNet relates to computer vision and BERT relates to language representation"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C07",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Find DPO (2305.18290), BERT (1810.04805), and Chain-of-Thought Prompting (2201.11903). Report exact title, first author, and year for each. Sort oldest to newest and calculate the difference between DPO and BERT's publication years.",
+      "arxiv_ids": [
+        "2305.18290",
+        "1810.04805",
+        "2201.11903"
+      ],
+      "expected_papers": [
+        {
+          "id": "2305.18290",
+          "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "first_author": "Rafael Rafailov",
+          "year": 2023,
+          "keywords": [
+            "dpo",
+            "alignment",
+            "preference optimization"
+          ]
+        },
+        {
+          "id": "1810.04805",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "first_author": "Jacob Devlin",
+          "year": 2018,
+          "keywords": [
+            "bert",
+            "transformer",
+            "language representation"
+          ]
+        },
+        {
+          "id": "2201.11903",
+          "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+          "first_author": "Jason Wei",
+          "year": 2022,
+          "keywords": [
+            "chain-of-thought",
+            "reasoning",
+            "prompting"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "Order is BERT (2018), CoT (2022), DPO (2023)",
+        "Year difference DPO vs BERT is 5"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C08",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "List ALL papers from 2022 in the local research catalogue, including exact titles and arXiv IDs. Identify ReAct (2210.03629), Chain-of-Thought Prompting (2201.11903), and Self-Consistency (2203.11171); report the full first-author names and years for those three, and state whether all appear in the 2022 results.",
+      "arxiv_ids": [
+        "2210.03629",
+        "2201.11903",
+        "2203.11171",
+        "2205.14135"
+      ],
+      "expected_papers": [
+        {
+          "id": "2210.03629",
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "first_author": "Shunyu Yao",
+          "year": 2022,
+          "keywords": [
+            "react",
+            "agents",
+            "reasoning",
+            "tool use"
+          ]
+        },
+        {
+          "id": "2201.11903",
+          "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+          "first_author": "Jason Wei",
+          "year": 2022,
+          "keywords": [
+            "chain-of-thought",
+            "reasoning",
+            "prompting"
+          ]
+        },
+        {
+          "id": "2203.11171",
+          "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+          "first_author": "Xuezhi Wang",
+          "year": 2022,
+          "keywords": [
+            "self-consistency",
+            "reasoning",
+            "chain-of-thought"
+          ]
+        },
+        {
+          "id": "2205.14135",
+          "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+          "first_author": "Tri Dao",
+          "year": 2022,
+          "keywords": [
+            "flashattention",
+            "attention",
+            "efficiency"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "All four 2022 catalogue papers are listed",
+        "The three named authors are full names",
+        "All three appear in 2022 results"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C09",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Find Reflexion (2303.11366), Toolformer (2302.04761), and DPO (2305.18290). Report their exact titles, first authors, and publication years. Order the three by arXiv identifier from smallest to largest, and state whether all share a publication year.",
+      "arxiv_ids": [
+        "2303.11366",
+        "2302.04761",
+        "2305.18290"
+      ],
+      "expected_papers": [
+        {
+          "id": "2303.11366",
+          "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "first_author": "Noah Shinn",
+          "year": 2023,
+          "keywords": [
+            "reflexion",
+            "agents",
+            "memory",
+            "reflection"
+          ]
+        },
+        {
+          "id": "2302.04761",
+          "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+          "first_author": "Timo Schick",
+          "year": 2023,
+          "keywords": [
+            "toolformer",
+            "tool use",
+            "language models"
+          ]
+        },
+        {
+          "id": "2305.18290",
+          "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "first_author": "Rafael Rafailov",
+          "year": 2023,
+          "keywords": [
+            "dpo",
+            "alignment",
+            "preference optimization"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "Order by arXiv ID: Toolformer, Reflexion, DPO",
+        "All three were published in 2023"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    },
+    {
+      "id": "C10",
+      "complexity": "complex",
+      "category": "multi_paper_task",
+      "question": "Using the local catalogue, find Attention Is All You Need (1706.03762), the original RAG paper (2005.11401), and Reflexion (2303.11366). Report title, first author, and year for each; order from oldest to newest and calculate the earliest-to-latest year difference.",
+      "arxiv_ids": [
+        "1706.03762",
+        "2005.11401",
+        "2303.11366"
+      ],
+      "expected_papers": [
+        {
+          "id": "1706.03762",
+          "title": "Attention Is All You Need",
+          "first_author": "Ashish Vaswani",
+          "year": 2017,
+          "keywords": [
+            "transformer",
+            "attention",
+            "natural language processing"
+          ]
+        },
+        {
+          "id": "2005.11401",
+          "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "first_author": "Patrick Lewis",
+          "year": 2020,
+          "keywords": [
+            "rag",
+            "retrieval",
+            "natural language processing"
+          ]
+        },
+        {
+          "id": "2303.11366",
+          "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "first_author": "Noah Shinn",
+          "year": 2023,
+          "keywords": [
+            "reflexion",
+            "agents",
+            "memory",
+            "reflection"
+          ]
+        }
+      ],
+      "success_criteria": [
+        "Every specifically required paper is covered",
+        "All requested author/year/title fields are correct",
+        "All comparison, ordering, counting or calculation requirements are met",
+        "Chronological order 2017, 2020, 2023",
+        "Difference between earliest and latest is 6 years"
+      ],
+      "source_scope": "Local 15-paper catalogue; no full-text access",
+      "expected_route": "planner"
+    }
+  ]
+}

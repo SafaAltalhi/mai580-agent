@@ -33,4 +33,4 @@ def test_recursion_limit_handling():
 
     # Verify the graph was called with the correct limit
     call_args = mock_build.return_value.invoke.call_args
-    assert call_args.kwargs["config"]["recursion_limit"] == 12
+    assert call_args.kwargs["config"]["recursion_limit"] == 40

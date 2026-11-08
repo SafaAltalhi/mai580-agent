@@ -8,13 +8,17 @@ from app.graph import build_graph
 from app.state import Context
 
 
-# Stage 7: Research Assistant with Long-Term Memory
+
+# Stage 10: Hybrid AI Research Assistant
 graph = build_graph()
 
-RECURSION_LIMIT = 12
+# Allow the nested planning workflow enough graph steps.
+RECURSION_LIMIT = 40
 
-print("AI Research Assistant — Stage 7")
-print("Long-term memory enabled.")
+print("AI Research Assistant - Stage 10 (Hybrid)")
+print("Short-term and long-term memory enabled.")
+print("Architectures: Direct LLM, Workflow, Planning")
+
 
 # The application supplies the user identity.
 user_id = input("Enter your user ID: ").strip()
