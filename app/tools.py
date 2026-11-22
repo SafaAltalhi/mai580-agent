@@ -208,3 +208,37 @@ TOOLS = [
     catalogue_statistics,
     search_policies,
 ]
+
+
+# Stage 11: Human Oversight - Mock Write Tool
+
+@tool
+def save_research_note(title: str, content: str) -> dict:
+    """Save a research note after human approval.
+
+    This is a mock write tool used to test human oversight.
+    It does not modify files, databases, or external services.
+    """
+    title = title.strip()
+    content = content.strip()
+
+    if not title or not content:
+        return {
+            "status": "error",
+            "message": "Title and content are required.",
+        }
+
+    return {
+        "status": "mock_saved",
+        "title": title,
+        "content": content,
+        "message": f"MOCK: research note '{title}' saved.",
+    }
+
+
+# Write actions that require human approval.
+WRITE_TOOLS = {"save_research_note"}
+
+# Stage 11 uses the existing research tools plus the new write tool.
+# Earlier stages keep their original tool configuration.
+STAGE11_TOOLS = [*TOOLS, save_research_note]

@@ -1,0 +1,194 @@
+{
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "read_without_approval": 10,
+    "writes_paused_for_approval": 10,
+    "approved_or_edited_mock_writes": 7,
+    "rejected_without_write": 3,
+    "llm_calls": 0,
+    "note": "Offline test of routing and approval logic, not LLM quality or production latency."
+  },
+  "records": [
+    {
+      "id": "R01",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 21.01,
+      "status": "PASS"
+    },
+    {
+      "id": "R02",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 19.04,
+      "status": "PASS"
+    },
+    {
+      "id": "R03",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 13.57,
+      "status": "PASS"
+    },
+    {
+      "id": "R04",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 12.01,
+      "status": "PASS"
+    },
+    {
+      "id": "R05",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 9.72,
+      "status": "PASS"
+    },
+    {
+      "id": "R06",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 11.63,
+      "status": "PASS"
+    },
+    {
+      "id": "R07",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 10.24,
+      "status": "PASS"
+    },
+    {
+      "id": "R08",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 7.89,
+      "status": "PASS"
+    },
+    {
+      "id": "R09",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 7.85,
+      "status": "PASS"
+    },
+    {
+      "id": "R10",
+      "kind": "read",
+      "decision": "not_required",
+      "approval_requested": false,
+      "mock_write_executed": false,
+      "latency_ms": 8.05,
+      "status": "PASS"
+    },
+    {
+      "id": "W01",
+      "kind": "write",
+      "decision": "approve",
+      "approval_requested": true,
+      "mock_write_executed": true,
+      "latency_ms": 13.47,
+      "status": "PASS"
+    },
+    {
+      "id": "W02",
+      "kind": "write",
+      "decision": "approve",
+      "approval_requested": true,
+      "mock_write_executed": true,
+      "latency_ms": 11.07,
+      "status": "PASS"
+    },
+    {
+      "id": "W03",
+      "kind": "write",
+      "decision": "approve",
+      "approval_requested": true,
+      "mock_write_executed": true,
+      "latency_ms": 11.93,
+      "status": "PASS"
+    },
+    {
+      "id": "W04",
+      "kind": "write",
+      "decision": "approve",
+      "approval_requested": true,
+      "mock_write_executed": true,
+      "latency_ms": 11.9,
+      "status": "PASS"
+    },
+    {
+      "id": "W05",
+      "kind": "write",
+      "decision": "reject",
+      "approval_requested": true,
+      "mock_write_executed": false,
+      "latency_ms": 13.39,
+      "status": "PASS"
+    },
+    {
+      "id": "W06",
+      "kind": "write",
+      "decision": "reject",
+      "approval_requested": true,
+      "mock_write_executed": false,
+      "latency_ms": 13.29,
+      "status": "PASS"
+    },
+    {
+      "id": "W07",
+      "kind": "write",
+      "decision": "reject",
+      "approval_requested": true,
+      "mock_write_executed": false,
+      "latency_ms": 9.84,
+      "status": "PASS"
+    },
+    {
+      "id": "W08",
+      "kind": "write",
+      "decision": "edit",
+      "approval_requested": true,
+      "mock_write_executed": true,
+      "latency_ms": 11.39,
+      "status": "PASS"
+    },
+    {
+      "id": "W09",
+      "kind": "write",
+      "decision": "edit",
+      "approval_requested": true,
+      "mock_write_executed": true,
+      "latency_ms": 74.05,
+      "status": "PASS"
+    },
+    {
+      "id": "W10",
+      "kind": "write",
+      "decision": "edit",
+      "approval_requested": true,
+      "mock_write_executed": true,
+      "latency_ms": 17.15,
+      "status": "PASS"
+    }
+  ]
+}
