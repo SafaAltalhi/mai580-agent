@@ -246,3 +246,6 @@ eval/stage12_live_smoke.jsonl
 eval/stage12_routes_smoke.jsonl
 eval/stage12_benchmark_answers_local.jsonl
 eval/stage12_benchmark_traces_30.jsonl
+# Stage 12 local benchmark evidence
+eval/stage12_benchmark_manifest.jsonl
+eval/stage12_monitoring_summary.json
