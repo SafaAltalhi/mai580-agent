@@ -1,11 +1,15 @@
 
-"""Stage 10: Deterministic research catalogue workflow."""
+"""Stage 10: Deterministic research catalogue workflow.
+
+Stage 12: Custom retrieval monitoring events.
+"""
 
 import json
 import re
 
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.graph import StateGraph, START, END
+from langgraph.config import get_stream_writer
 
 from app.state import State
 from app.tools import get_paper
@@ -14,8 +18,24 @@ from app.tools import get_paper
 ARXIV_ID_PATTERN = r"\b\d{4}\.\d{4,5}\b"
 
 
+def emit_retrieval_event(count: int) -> None:
+    """Emit retrieval metrics without exposing paper metadata."""
+
+    # A stream writer may be unavailable outside a streaming graph.
+    try:
+        writer = get_stream_writer()
+    except RuntimeError:
+        writer = None
+
+    if writer is not None:
+        writer({
+            "event": "retrieval",
+            "n_docs": count,
+        })
+
+
 def catalogue_lookup(state: State) -> dict:
-    """Retrieve paper metadata by arXiv ID."""
+    """Retrieve paper metadata by arXiv ID and emit monitoring data."""
 
     question = next(
         (
@@ -34,6 +54,8 @@ def catalogue_lookup(state: State) -> dict:
     )
 
     if not identifiers:
+        emit_retrieval_event(0)
+
         return {
             "messages": [
                 AIMessage(
@@ -47,6 +69,7 @@ def catalogue_lookup(state: State) -> dict:
         }
 
     results = []
+    retrieved_count = 0
 
     for identifier in identifiers:
         raw = get_paper.invoke(
@@ -55,6 +78,7 @@ def catalogue_lookup(state: State) -> dict:
 
         if isinstance(raw, dict):
             paper = raw
+
         elif isinstance(raw, str):
             try:
                 paper = json.loads(raw)
@@ -63,11 +87,19 @@ def catalogue_lookup(state: State) -> dict:
                     f"arXiv:{identifier}\n{raw}"
                 )
                 continue
+
         else:
             results.append(
                 f"arXiv:{identifier}\n{str(raw)}"
             )
             continue
+
+        # Count only successfully retrieved paper records.
+        if (
+            isinstance(paper, dict)
+            and "error" not in paper
+        ):
+            retrieved_count += 1
 
         results.append(
             f"arXiv:{identifier}\n"
@@ -77,6 +109,10 @@ def catalogue_lookup(state: State) -> dict:
                 indent=2,
             )
         )
+
+    # Stage 12: Emit only operational retrieval metadata.
+    # Do not expose titles, identifiers, or user questions.
+    emit_retrieval_event(retrieved_count)
 
     return {
         "messages": [

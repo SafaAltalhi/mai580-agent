@@ -1,12 +1,14 @@
 
 # Stage 8: Workflow RAG
 # Architecture: retrieve -> grounded_answer
+# Stage 12: Custom retrieval monitoring events
 
 from typing import TypedDict
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, START, END
+from langgraph.config import get_stream_writer
 
 from app.rag import retrieve_docs
 
@@ -21,12 +23,26 @@ class RAGState(TypedDict, total=False):
 
 
 def retrieve(state: RAGState) -> dict:
-    """Retrieve the four most relevant policy passages."""
+    """Retrieve policy passages and emit a monitoring event."""
 
     documents = retrieve_docs(
         query=state["question"],
         k=4,
     )
+
+    # Stage 12: Emit operational metadata without exposing
+    # document text, user questions, or source filenames.
+    # Direct calls outside a streaming graph may not have a writer.
+    try:
+        writer = get_stream_writer()
+    except RuntimeError:
+        writer = None
+
+    if writer is not None:
+        writer({
+            "event": "retrieval",
+            "n_docs": len(documents),
+        })
 
     return {
         "retrieved_docs": documents,

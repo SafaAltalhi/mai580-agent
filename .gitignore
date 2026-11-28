@@ -230,3 +230,19 @@ venv/
 # Stage 6 local conversation memory
 stage06_memory.db
 stage06_memory.db-*
+# MAI580 — Local development and runtime data
+
+# Local VS Code settings
+.vscode/
+
+# SQLite databases and temporary files
+eval/*.db
+eval/*.db-shm
+eval/*.db-wal
+
+# Local monitoring traces
+eval/traces.jsonl
+eval/stage12_live_smoke.jsonl
+eval/stage12_routes_smoke.jsonl
+eval/stage12_benchmark_answers_local.jsonl
+eval/stage12_benchmark_traces_30.jsonl
