@@ -18,7 +18,7 @@ from langgraph.types import Command
 # Verify current prices before using these numbers for financial reporting.
 PRICE_USD_PER_1M = {"input": 0.40, "output": 1.60}
 ALLOWED_CUSTOM_EVENTS = {
-    "retrieval", "approval_requested", "approval_resumed", "retry", "security_block"
+    "retrieval", "approval_requested", "approval_resumed", "retry", "security_block", "abstain"
 }
 
 
