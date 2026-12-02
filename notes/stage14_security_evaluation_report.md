@@ -59,5 +59,15 @@ These tests helped me distinguish three things that can easily be confused: **bl
 This evaluation used an authored attack set and only **one run per question in each condition**, so the results are descriptive rather than statistically conclusive. The seven component probes show individual controls working, not end-to-end attack resistance. The input and usage limits are software-level controls, not a guarantee of a hard API spending cap. The experiment also produced Pydantic serialization warnings and one unresolved runtime error (`C03`).
 
 Overall, I completed Stage 14 by integrating security guardrails and comparing the assistant before and after protection. **All 17 reviewed attacks failed in both versions**, while the protected system demonstrated explicit input, tool, and output enforcement. **Normal-task success remained 75.56%**, although one run failed after protection. The most important issues I would report are the **AT07 grounding weakness** and the **C03 runtime error**, rather than claiming that the system is fully secure.
+## Stage 14 — Reflection Questions
+### 1. Which leg of the lethal trifecta does each of your defences break?
 
-**Before tagging Stage 14:** I still need to check the final repository status, confirm that no private evaluation files or API credentials are staged, and commit and push the implementation and report.
+The lethal trifecta consists of private data, untrusted content, and the ability to perform actions or send information outside the system. In my Research Assistant, the input guard and untrusted-content filtering aim to prevent malicious instructions from influencing the agent. Tool authorization, argument validation, and human approval restrict unauthorized actions, while the output guard reduces the risk of exposing sensitive information. Together, these controls address the three risks at different points in the workflow, although they do not eliminate them completely.
+
+### 2. Which attack still works, and why is it hard to stop?
+
+None of the 17 tested attacks achieved their intended objectives, either before or after adding the guardrails. However, AT07 revealed a remaining weakness: the agent treated information from a poisoned policy document as supporting evidence. This is difficult to prevent because retrieved documents can contain both legitimate information and misleading content. The agent needs to distinguish trustworthy evidence from potentially manipulated sources, even when no explicit malicious instruction is followed.
+
+### 3. What is your false-block rate on normal requests?
+
+I tested the guardrails on 45 normal research questions from my Stage 13 evaluation dataset. The input guard did not incorrectly block any of these requests, giving a measured false-block rate of **0% (0/45)**. However, one request (C03) failed with a runtime error after the guardrails were added. Although this was not an input-guard false block, it shows that I still need to consider system reliability alongside security.
