@@ -1,0 +1,9 @@
+{
+  "field": "router_descriptions",
+  "new_value": {
+    "simple": "A short explanation of a general AI concept requiring no retrieval, catalogue lookup, tools, or calculations.",
+    "predictable": "A single exact paper-identifier metadata lookup or simulated policy-document question handled by an existing deterministic workflow. Excludes catalogue searches, listings, statistics, comparisons, and calculations.",
+    "complex": "A research request requiring catalogue tools, keyword searches, paper listings, statistics, year-gap calculations, comparisons, ordering, synthesis, or multi-step evidence gathering, including requests without a suitable predefined workflow."
+  },
+  "rationale": "The baseline showed repeated failures on catalogue search, statistics, and comparison tasks E32-E40. Test whether clearer routing descriptions direct these tasks to tool-based planning while keeping security controls unchanged."
+}

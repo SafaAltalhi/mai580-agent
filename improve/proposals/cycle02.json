@@ -1,0 +1,5 @@
+{
+  "field": "retrieval_k",
+  "new_value": 6,
+  "rationale": "Prior evaluations identified missing-information failures. Test whether retrieving six instead of four documents improves evidence coverage and task accuracy without weakening security."
+}

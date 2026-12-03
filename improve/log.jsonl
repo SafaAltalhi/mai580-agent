@@ -1,0 +1,4 @@
+{"at": "2026-12-02T21:39:16.182300+00:00", "cycle_id": "cycle01", "status": "rejected_by_gate", "base_version": "v001", "candidate_version": "v002", "gate_passed": false, "reasons": ["no_strict_quality_improvement"], "decision": null}
+{"at": "2026-12-02T23:28:46.589606+00:00", "cycle_id": "cycle02", "status": "rejected_by_gate", "base_version": "v001", "candidate_version": "v003", "gate_passed": false, "reasons": ["no_strict_quality_improvement"], "decision": null}
+{"at": "2026-12-03T00:40:19.365982+00:00", "cycle_id": "cycle03", "status": "deployed", "base_version": "v001", "candidate_version": "v004", "gate_passed": true, "reasons": [], "decision": "approve"}
+{"at": "2026-12-03T00:42:15.095151+00:00"}

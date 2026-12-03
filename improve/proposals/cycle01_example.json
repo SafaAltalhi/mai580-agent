@@ -1,0 +1,5 @@
+{
+  "field": "max_retries",
+  "new_value": 1,
+  "rationale": "Stage 15 had five model-budget errors; test whether one retry reduces resource exhaustion without reducing task accuracy or security."
+}

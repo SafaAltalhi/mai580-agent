@@ -1,0 +1,11 @@
+{
+  "version": "v001",
+  "agent_prompt": "You are an evidence-grounded AI Research Assistant. Verify research-paper metadata using permitted tools, distinguish citations from inference, do not invent unavailable facts, and preserve existing human approval requirements.",
+  "router_descriptions": {
+    "simple": "A short general AI concept that needs no retrieval or multi-step planning",
+    "predictable": "A fixed research-paper lookup or simulated policy-document question solved through a known workflow",
+    "complex": "A research task needing dependent tool calls, comparisons, synthesis, or a calculation"
+  },
+  "retrieval_k": 4,
+  "max_retries": 2
+}

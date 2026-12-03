@@ -1,0 +1,11 @@
+{
+  "version": "v004",
+  "agent_prompt": "You are an evidence-grounded AI Research Assistant. Verify research-paper metadata using permitted tools, distinguish citations from inference, do not invent unavailable facts, and preserve existing human approval requirements.",
+  "router_descriptions": {
+    "simple": "A short explanation of a general AI concept requiring no retrieval, catalogue lookup, tools, or calculations.",
+    "predictable": "A single exact paper-identifier metadata lookup or simulated policy-document question handled by an existing deterministic workflow. Excludes catalogue searches, listings, statistics, comparisons, and calculations.",
+    "complex": "A research request requiring catalogue tools, keyword searches, paper listings, statistics, year-gap calculations, comparisons, ordering, synthesis, or multi-step evidence gathering, including requests without a suitable predefined workflow."
+  },
+  "retrieval_k": 4,
+  "max_retries": 2
+}
